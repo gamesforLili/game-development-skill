@@ -1,0 +1,5 @@
+interface:
+  display_name: "Game Development"
+  short_description: "Choose, implement and test game techniques and workflows"
+policy:
+  allow_implicit_invocation: true
