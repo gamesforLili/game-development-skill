@@ -1,0 +1,105 @@
+first-playable	G2 G3 P4 G49	prototype|make a game|game jam|first playable|core loop|build a game|start a game|new game|browser game|web game|playable demo
+controller-and-camera	G7 G9 E43 E9	platformer|coyote time|jump buffer|jump height|jumps|jump|movement feels|jumpy|slippery|dash|player controller
+controller-and-camera	G11 G12 G13 G14	camera|shoulder swap|camera clipping|lock on|camera shake
+controller-and-camera	G8 G52 E94 G7	stick drift|gamepad|input lag|controller drift|deadzone|dead zone|remap
+readable-combat	G17 G18 G19 G42	hit stop|hitstop|hitbox|hurtbox|double hit|melee|combat|combo|fighting game
+readable-combat	G22 G20 E68 G23	boss|telegraph|unfair attacks|difficulty spike|counterplay
+layout-and-generation	G27 G28 G29 G26	level design|greybox|graybox|blockout|wayfinding|lost in level|landmarks
+layout-and-generation	G43 G31 E14 P51	soft lock|softlock|roguelike|seed|dungeon|procedural level|wfc|puzzle
+mission-to-cinematic	G24 G32 G33 G35	branching|mission|quest|story|narrative|quest state
+mission-to-cinematic	C81 C76 C77 C83	cutscene|cinematics|cinematic|storyboard|previs|sequencer|skip scene
+economy-and-progression	G37 G36 G39 G40	economy|loot|progression|crafting|difficulty curve|rewards|grind
+ui-and-accessibility	G46 G47 G44 G45	menu|focus trap|hud|touch controls|touchscreen|game ui|interface
+ui-and-accessibility	G51 G52 G53 G54	accessibility|colourblind|colorblind|subtitles|captions|screen reader
+character-build	C1 C4 C6 C7	character modeling|digital human|skin shading|topology|sculpt
+character-build	C10 C11 C12 C13	groom|hair|fur|cloth|garment
+rig-and-contact	C21 C20 C22 C19	ik fk|fk ik|hand slides|hand slips|elbow pop|hand pops|pole vector|grab handle|reach handle|moving handle|hand contact|hand target|rigging
+rig-and-contact	C25 C26 C27 C28	skinning|twists|candy wrapper|volume loss|deformation|corrective shapes
+capture-and-retarget	C37 C38 C35 C34	mocap|retarget|motion capture|markerless|bone mapping|skeleton scale
+locomotion-and-animation	C54 C56 C57 C49	foot slide|foot sliding|feet slide|feet sliding|foot skating|foot drift|foot planting|feet slip|feet slipping|sliding feet|sliding foot|foot slip|skating|moonwalk
+locomotion-and-animation	C59 C60 C61 C48	motion matching|locomotion|blend tree|turn in place|animation controller
+character-physics-and-scale	C66 C67 C68 C69	ragdoll|get up|corpse|physical animation|secondary motion
+dialogue-and-facial-performance	C41 C39 A9 A14	lip sync|lipsync|mouth|facial|voice acting|dialogue|visemes
+sound-effects-pipeline	A4 A36 A37 A5	steps sound|foley|footsteps|sfx|sound effects|collision audio
+interactive-score-integration	A16 A18 A19 A20	interactive music|adaptive music|soundtrack|music|audio clock|stingers
+spatial-acoustics	A26 A27 A28 A23	occlusion audio|muffled|sound through|reverb|acoustics|hrtf|spatial audio
+mix-and-delivery	A33 A34 A30 A32	mixing|loudness|audio mix|dialogue too quiet|lufs|true peak
+choose-renderer	X2 X1 R6 R12	renderer choice|choose engine|urp vs hdrp|graphics settings|render pipeline|engine upgrade
+visual-direction	W1 W2 W3 W5	art style|visual style|art direction|make it look better|graphics look|visual polish|atmosphere and mood
+mesh-to-game	W11 W13 T13 W9	fbx|gltf|glb|mesh import|scale mismatch|sockets|bake cage|blender export
+scanned-assets	W40 W8 W41	3dgs|gaussian splat|gaussian splatting|photogrammetry
+material-pipeline	R16 W9 W10 R20	normal map|texture seams|mipmap|uv|compression artifacts|tangents
+material-pipeline	R14 R15 W14 R18	shader material|pbr|metallic|roughness|brdf|clear coat
+terrain-biomes	W18 W19 W20 W21	vegetation|foliage|terrain|forest|grass|trees|biome|wind
+weather-water	W24 W25 W26 W27	weather|clouds|sky|fog|rain|sunset|day night
+weather-water	W28 L27 L24	water|ocean|shoreline|waves|buoyancy
+combat-vfx	W29 W39 W36 W30	vfx|niagara|particles|explosion|effects budget|spell effect
+indirect-light	L1 L2 L5 L8	global illumination|indirect lighting|indirect light|gi|light leak|light leaks|bounce lighting|bounce light|dynamic lighting
+indirect-light	L8 L9 L6	lumen|surface cache|light leaking|missing bounce
+occlusion	L14 L16 L18 L13	ambient occlusion|ao|ssao|gtao|hbao|contact darkening|black halos|dark corners
+reflection-stack	L54 L20 L4 L56	ssri|screen space indirect
+reflection-stack	L20 L24 L19 L22	ssr|reflections|reflection|mirror|mirrors|reflective|wet street|wet road|offscreen
+direct-shadows	L30 L31 L33 L34	shadow acne|shadow bias|shimmering shadows|shadow map|cascaded shadows|contact shadows|shadows
+ray-sampling	L36 L39 L40 L43	restir|path tracing|path tracer|sample reuse|ray noise|denoise|denoising
+geometry-pipeline	R5 R9 R8 R11	visibility culling|nanite|draw calls|meshlets|mesh shaders|overdraw
+temporal-image	R24 R23 R25 R26	ghosting|smearing|trails|afterimage|taa|tsr|temporal|ghost trails|motion vectors
+temporal-image	R27 R26 R30 R28	dlss|fsr|pssr|upscale|upscaling|frame generation
+post-color	R31 R34 R35 R36	color grade|colour grade|color grading|colour grading|aces|tone mapping|tonemapping|washed out|lut|hdr|crushed blacks
+post-color	R32 R33 R38 R40	postprocessing|post processing|exposure|bloom|motion blur|depth of field
+runtime-state-ownership	E1 E6 E5 G4	duplicate listeners|respawn|reset state|state ownership|entity lifecycle
+simulation-replay	E9 E10 E14 E15	determinism|fixed timestep|fixed step|replay|frame rate dependent|different frame rates|game speed|tab inactive
+hitch-and-thermal-triage	E16 E17 E18 E19	hitches|hitch|stutter|stutters|frame pacing|spikes|low fps|dropped frames|framerate|frame drops|slowdown|optimize|performance|fps drops
+hitch-and-thermal-triage	T32 T34 T35 E22	heats up|thermal|overheating|after a few minutes|after ten minutes|phone gets hot|mobile performance|slower over time
+hitch-and-thermal-triage	R11 E26 P34 E18	first use|first encounter|first time|shader compilation|pso|cold cache
+world-streaming-readiness	E28 E27 E26 E30	streaming|open world|pop in|teleport|load stalls|missing collision
+contact-solver	E38 E37 E34 E43	tunneling|tunnelling|bullets pass|through walls|fast projectile|collisions|collision|physics jitter|thin walls
+vehicle-impact-destruction	E45 E46 E47 E48	vehicle|racing|drifting|suspension|destruction|breakable
+navigation-crowds	E51 E52 E53 E54	navmesh|pathfinding|stuck npc|navigation|a star|crowd
+encounter-ai	E60 E61 E62 E63	npc|enemy ai|behavior tree|state machine|stealth|companion ai
+network-simulation	E78 E76 E83 E79	rubber banding|rubberbanding|rubberband|netcode|lag compensation|prediction|multiplayer|desync|jitter buffer
+network-simulation	E81 E80 E14 E15	rollback netcode|lockstep|rollback fighting|input delay
+party-to-match	E86 E88 E89 E85	matchmaking|parties|lobby|crossplay|reconnect
+suspend-save-settlement	E97 E98 E99 P56	save game|save file|saves|cloud save|save migration|save corruption|lost progress|save conflict|persistence|old save
+suspend-save-settlement	E92 E93 P74 E108	double purchase|lost currency|duplicate reward|entitlement|transaction
+service-readiness	E103 E102 E104 E106	service outages|server capacity|autoscaling|load test|backend
+editor-operation	T2 T1 T5 T6	editor tool|undo|plugin|editor freeze
+dcc-to-runtime	T13 T12 T14 T11	reimport|asset pipeline|re import|lost overrides|importer
+repeatable-build-test	T17 T19 T20 P37	incremental build|compile time|build cache|ci test
+gpu-resource-lifetime	T28 T27 T26 T30	device lost|gpu crash|vulkan|descriptor|barrier|resource lifetime
+pitch-to-greenlight	P1 P3 P4 P5	greenlight|pitch|vertical slice|game proposal|studio budget
+scope-to-milestone	P6 P7 P8 P10	roadmap|milestone|team planning|schedule|cut scope|production plan
+hire-to-contribution	S1 S3 S5 S10	hire|staffing|onboarding employees|role ladder
+tool-adoption-and-recovery	S20 S21 S27 S28	backup|procurement|studio it|license management
+external-production	P22 P23 P24 P25	outsource|outsourcing|vendor|co development|external art
+performance-capture	S29 S31 S32 C29	capture stage|performer consent|shoot day
+change-to-build	P36 P38 P39 P40	packaging|cook fails|build pipeline|version control|continuous integration
+risk-based-qa	P46 P48 P50 P57	bug report|qa|test plan|regression|playtesting|test coverage
+localization-turnover	P61 P63 P64 P69	localization|localisation|translation|right to left|arabic|text overflow|localize
+ratings-and-certification	P70 P72 P75 P76	certification|age rating|platform submission|console compliance
+store-and-campaign	P78 P80 P81 P82	storefront|steam page|launch trailer|marketing|wishlist
+release-and-patch	P43 P44 P45 P87	patch|update failed|patching|release candidate|launch day|ship build|rollout
+support-and-moderation	P93 P94 P95	community|moderation|account recovery|customer support
+season-and-experiment	P90 P91 P92 P98	live ops|battle pass|seasonal event|a b testing|live event
+incident-to-hotfix	P96 P97 P98 E109	hotfix|incident|production outage|server down
+sunset-and-preserve	P99 P100 S28	shutdown|sunset service|delist|preservation|archive release
+controller-and-camera	G7 G9 E43 E9	jumping|jumping off|late jump|missed jump|ledge|ledge jump|leaving a ledge|coyote|platforming|jump input|jump press
+controller-and-camera	G7 E6 G35 E95	double jump on retry|after retry|jump across retry|held jump|holding jump|key repeat|fires twice|stuck key
+simulation-replay	E95 E10 E9 G7	tab switch|tab switches|switching tabs|browser timing|background tab|tab hidden|page hidden|resume tab|switch tabs|inactive tab|lost focus|focus loss|browser visibility|alt tab|after alt tab
+contact-solver	E38 E37 E43 E34	through floor|through floors|tunnels|falls through|fall through|tunneling through|through platforms|one way platform
+release-and-patch	P44 P45 E107 P43	patch rollback|rollback patch|rollback for|rollback build|revert patch|interrupted update|interrupted install|older builds
+service-readiness	E102 E101 E103 E104	servers|deploy servers|scale servers|capacity planning|concurrent players|server costs|traffic spike
+suspend-save-settlement	E92 E108 E93 G38	duplicated rewards|duplicate rewards|lost items|missing items|duplicated loot|duplicated items|double rewards|inventory sync|idempotent
+indirect-light	L6 L5 L8 L3	lighting leaks|lighting leak|bleeding through|light bleeding|walls glow|thin wall|leaking light|light through|lighting artifacts|bleeds through
+combat-vfx	W32 W30 W36 W37	particle|particle trails|ribbons|trail breaks|sword trail|weapon trail|contrails|particles disappear
+mesh-to-game	W11 T13 T12 T11	material slots|lost collision|missing colliders|mesh revision|wrong material|import settings|reimported|vendor meshes
+external-production	P25 P24 P23 P22	outsourced|vendor handoff|vendor revision|art handoff|vendor delivery|outsourced props
+first-playable	G49 G2 G3 P4	not fun|boring|prototype game|make game|build game|creating a game|game design|player loop|gameplay loop
+controller-and-camera	G14 G9 G7 E19	game feel|juice|juicy|input latency|feel snappy|responsive controls
+layout-and-generation	G31 G43 E52 E14	turn based|tactics|grid movement|turn preview|hex grid|board game|tactical
+mission-to-cinematic	G35 G24 E97 C81	checkpoint|respawn loop|respawn point|retry screen
+encounter-ai	E60 E61 E66 E68	aggro|enemies|guards|monster|ai logic|combat ai|perception
+navigation-crowds	E54 E53 E51 E52	gets stuck|stuck at doors|off mesh|path finding|path blocking|finding a path
+post-color	R32 R33 R36 R37	too dark|too bright|lighting changes|exposure pumping|contrast too high
+reflection-stack	L20 L24 L19 L22	puddle|puddles|screen edge|off screen reflection|off camera reflection|mirror disappears
+interactive-score-integration	A19 A20 A21 A18	beat sync|music transition|seamless loop
+performance-capture	S30 C30 C32 S31	genlock|timecode|capture volume|stage sync

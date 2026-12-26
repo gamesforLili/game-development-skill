@@ -1,0 +1,2282 @@
+[
+  {
+    "slug": "first-playable",
+    "title": "From a player promise to a tested first playable",
+    "trigger": "Start when the intended experience is clearer than the mechanic that will deliver it.",
+    "steps": [
+      [
+        "Design lead",
+        "Write the intended decision, emotion, observable evidence and a feature to cut if it competes with the promise. Hand off a one-page design brief.",
+        "G1 G2"
+      ],
+      [
+        "Gameplay designer",
+        "Prototype one uncertain action with adjustable timing and range, including its response, failure and retry. Hand off a playable loop with named tuning presets.",
+        "G3 P4"
+      ],
+      [
+        "Gameplay programmer",
+        "Define authority for control, targets, costs, state changes and cancellation. Apply the smallest rule set the prototype requires. Deliver an interaction and state diagram.",
+        "G4 G5 G6"
+      ],
+      [
+        "UX designer",
+        "Teach the action in a low-risk situation and remove help in the following encounter. Deliver an uncoached test build and a separate facilitator script.",
+        "G49 G57"
+      ],
+      [
+        "Player researcher",
+        "Recruit for relevant familiarity, obtain recording consent where needed, note interventions and reconcile any event counts against observed actions. Deliver a ranked issue list with clips or timestamps.",
+        "G57 G58 G59"
+      ]
+    ],
+    "gate": "An unfamiliar tester can act, explain the consequence and retry without intervention. A second designer can reproduce the selected tuning preset.",
+    "recover": "If players miss the opportunity, adjust the cue and repeat the same task. If they understand it but face no decision, change the mechanic before producing more content.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "controller-and-camera",
+    "title": "Tune a 2D platformer or 3D traversal controller",
+    "trigger": "Use when movement misses inputs, overshoots landings or becomes hard to follow.",
+    "steps": [
+      [
+        "Input programmer",
+        "Record press, hold and release by simulation tick. Calibrate radial dead zones, press buffering and release on focus loss. Deliver an input trace including a short tap.",
+        "G7 G8 E9 E95"
+      ],
+      [
+        "Movement designer",
+        "Choose target jump height, braking distance and air steering. Mark ledges, slopes, moving surfaces and recovery points in a reusable movement course.",
+        "G9 G27 E43"
+      ],
+      [
+        "Gameplay programmer",
+        "Check landing eligibility and clear exits before committing assistance. Bound corrections and handle disappearing supports. Deliver a failed-landing replay and a successful comparison.",
+        "G10 E37 C58"
+      ],
+      [
+        "Camera designer",
+        "Start 2D rooms with a fixed view or dead zone. For 3D test a swept boom, shoulder changes and optional sticky targeting. Deliver camera presets with obstruction and reversal captures.",
+        "G11 G12 G13"
+      ],
+      [
+        "Presentation programmer",
+        "Separate vibration and shake from movement. If a photo mode exists, preserve the gameplay camera, clocks and input context on exit. Deliver reduced-motion and pause-resume test cases.",
+        "G14 G15 E10"
+      ]
+    ],
+    "gate": "Replay identical timed inputs across render rates. Compare apex, landing, stop distance and reversals at equal simulation ticks. Verify one tap produces one action and control resumes without a camera jump.",
+    "recover": "Trace the first mismatch. Fix input ownership before movement, movement before assistance, and the camera after the character path is stable.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "readable-combat",
+    "title": "Build readable attacks, stealth escalation and boss phases",
+    "trigger": "Use when combat feels arbitrary, attacks land twice or multiple enemies obscure the intended counter.",
+    "steps": [
+      [
+        "Combat designer",
+        "Choose the counter for each enemy pressure and define approach, startup, active interval, recovery and permitted cancels. Deliver a move and telegraph matrix.",
+        "G16 G17 G20"
+      ],
+      [
+        "Gameplay programmer",
+        "Resolve camera aim against the weapon path, sweep fast hits and deduplicate by attack, target and allowed pulse. Deliver a hit trace with armor, health and stagger changes.",
+        "G18 G19 E37"
+      ],
+      [
+        "Animation, effects and audio",
+        "Schedule anticipation, contact, recoil and optional hit pause around the same event. Keep damage authority independent of visual effects. Deliver a synchronized frame breakdown.",
+        "G42 C52 W39 A36"
+      ],
+      [
+        "Encounter and AI design",
+        "Mark escape routes, approach lanes, reinforcement conditions and simultaneous attack limits. For stealth, document evidence, alert propagation and recovery. Deliver a playable encounter blockout.",
+        "G21 G25 E60 E68"
+      ],
+      [
+        "Encounter QA",
+        "Exercise phase skips, simultaneous kills, checkpoint reloads and assists that alter timing or targeting. Deliver a retry matrix for each tested difficulty.",
+        "G22 G23 G35"
+      ]
+    ],
+    "gate": "The recorded attack cues precede their hazards, each intended contact applies exactly once, and interrupting a phase or reloading never removes the route to completion.",
+    "recover": "If contact counts disagree, isolate the simulation trace. If hits are correct but unreadable, simplify overlapping enemies or effects and compare muted and reduced-motion runs.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "layout-and-generation",
+    "title": "Validate authored levels and generated worlds",
+    "trigger": "Use when planning spaces, distributing points of interest or introducing procedural variations.",
+    "steps": [
+      [
+        "Level designer",
+        "Draw the required route, alternate paths, pressure changes and recovery points. Test the actual controller in a scale blockout. Deliver a playable route with measured travel times.",
+        "G26 G27"
+      ],
+      [
+        "Environment designer",
+        "Assign each location a distant signal, entrance, activity and return cue. Compare both travel directions and lighting states. Deliver a landmark and sightline map.",
+        "G28 G29 W23"
+      ],
+      [
+        "Systems designer",
+        "For arenas compare spawn timings and first-contact advantage. For puzzles map required clues, actions and lost-item recovery. Deliver a route or prerequisite graph.",
+        "G30 G31"
+      ],
+      [
+        "Procedural programmer",
+        "Keep a designed progression spine where sequencing matters. Generate optional rooms with deterministic seeds and test reachability using actual abilities, keys and one-way transitions. Deliver a generator with a bounded fallback.",
+        "G43 E14 E52"
+      ],
+      [
+        "Level QA",
+        "Traverse from visible landmarks and off-route spawns. Save failures by seed, world revision and input path. Deliver a replayable traversal suite.",
+        "P51 P53 E15"
+      ]
+    ],
+    "gate": "Every sampled world permits progression through required states or provides a documented recovery. Arena reviews compare both teams and side swaps. Failed seeds replay on the recorded revision.",
+    "recover": "If topology fails, fix generation constraints or return to an authored layout. For navigable but confusing spaces, improve the decision-point cue before adding more markers.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "mission-to-cinematic",
+    "title": "Carry branching missions through cinematic delivery",
+    "trigger": "Use when a playable objective changes dialogue, shot staging or the state players resume in.",
+    "steps": [
+      [
+        "Narrative and quest design",
+        "Map valid visit orders, character knowledge, choices, convergence and one-time rewards. Define interrupt and resume policy for conversations. Deliver a mission graph with stable line and checkpoint IDs.",
+        "G24 G32 G33 G34 G35"
+      ],
+      [
+        "Cinematic director",
+        "Previsualize required beats. Choose fixed shots for controlled moments or procedural staging for variable speakers, equipment and locations. Deliver an annotated shot list and fallback angles.",
+        "C76 C82"
+      ],
+      [
+        "Camera team",
+        "Set lenses, focus targets and transition framing. Rehearse virtual camera motion if needed. For tracked plates verify the calibrated camera against the set. Deliver approved camera takes and lens notes.",
+        "C78 C79 C80"
+      ],
+      [
+        "Editorial",
+        "Preserve source takes, handles, track timing and shot revisions. Relink a test exchange and deliver a versioned edit with reference frames.",
+        "C77 X9"
+      ],
+      [
+        "Gameplay and cinematics engineering",
+        "Transfer control, actor placement, visibility, camera and dialogue state at entry, skip and exit. Deliver a transition harness with branch and interruption cases.",
+        "C81 G34 G35"
+      ],
+      [
+        "Cinematic QA",
+        "Review runtime shots on supported tiers. For offline shots inspect rendered frames, temporal effects, sound synchronization and final playback. Deliver a shot approval report keyed by sequence revision.",
+        "C83 X11 P52"
+      ]
+    ],
+    "gate": "Test shortest and reversed visit orders, a skip, mid-dialogue interruption and restored checkpoint. Every path returns control, preserves known facts and grants each reward once.",
+    "recover": "Return invalid story states to the mission graph. For a bad cut isolate camera transforms, editorial timing and gameplay handoff before recapturing a performance.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "economy-and-progression",
+    "title": "Balance progression, inventory, loot and crafting",
+    "trigger": "Use when abilities, items or currencies change which content players can reach.",
+    "steps": [
+      [
+        "Progression designer",
+        "Plot required capability unlocks against critical-path rewards, optional activities and retries. Deliver a cumulative cost and practice curve.",
+        "G36 G2"
+      ],
+      [
+        "Economy designer",
+        "Separate creation and destruction from transfers. Model a new player, a returning player and a player who spends every optional resource. Deliver a resource ledger for each route.",
+        "G37"
+      ],
+      [
+        "Inventory programmer",
+        "Distinguish definitions, owned instances, stack counts and active equipment. Resolve overflow and duplicate rewards. Deliver item schemas and seeded loot fixtures.",
+        "G38 G39"
+      ],
+      [
+        "Systems programmer",
+        "Validate recipe inputs, costs, outputs and rollback as one operation. Search for value-producing cycles and unobtainable ingredients. Deliver a checked recipe graph and tuning table.",
+        "G40 G41 E92"
+      ],
+      [
+        "Balance QA",
+        "Simulate repeated failures, extreme droughts, full inventories, interrupted upgrades and quest rewards. Deliver balance distributions and minimal failing transaction logs.",
+        "G36 G37 G39 G40"
+      ]
+    ],
+    "gate": "Reconcile every balance against its ledger. Prove a viable path to each mandatory unlock after optional spending or document a repeatable recovery source.",
+    "recover": "Repair duplicate or missing transactions before retuning drop rates. If progression stalls despite correct accounting, change a guaranteed reward, cost or recovery path and replay affected routes.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "ui-and-accessibility",
+    "title": "Make the whole interface operable and readable",
+    "trigger": "Use when building menus, onboarding, HUD, navigation or access options across input devices.",
+    "steps": [
+      [
+        "UX and accessibility design",
+        "Map first launch, settings, gameplay, failure and recovery. Assign each essential action an accessible path and acceptance test. Deliver an interaction flow with owners.",
+        "G44 G49 G51"
+      ],
+      [
+        "UI programmer",
+        "Bind HUD changes to player state, restore focus after modals and block gameplay underneath. Refresh remapped prompts and handle cancelled touches. Deliver a runnable focus and input test screen.",
+        "G45 G46 G52 E94"
+      ],
+      [
+        "Visual designer",
+        "Test safe zones, long translations, large text and color-independent meaning. Check stacked floors, edge markers and world-to-map coordinates. Deliver a layout and navigation comparison sheet.",
+        "G47 G48 G53"
+      ],
+      [
+        "Accessibility and audio engineering",
+        "Coordinate speaker captions, gameplay sound cues, narration order and nonvisual guidance. Preserve information when motion and effects are reduced. Deliver an alternate-cue matrix.",
+        "G54 G55 G56 A15"
+      ],
+      [
+        "QA and player research",
+        "Verify first-run access, saved settings and safe display reversion. Observe relevant players completing tasks after a restart. Deliver an evidence log for supported features and remaining barriers.",
+        "G50 G51 G57 G58"
+      ]
+    ],
+    "gate": "Complete a meaningful task with each supported control route. Check that closing a dialog restores the intended target, settings survive restart and essential meaning survives removal of any optional cue.",
+    "recover": "Trace the first inaccessible step. Repair lost input or focus before adjusting layout, then rerun the preceding and following screens with affected players.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "character-build",
+    "title": "Build a character from silhouette to clothing and hair",
+    "trigger": "Use when a new character, costume or modular variant needs a production-ready body and surface package.",
+    "steps": [
+      [
+        "Character artist",
+        "Judge proportions at actual play and dialogue distances. Choose a sculpt or fitted scan based on available coverage. Preserve source shape before remeshing. Deliver an approved neutral model and silhouette sheet.",
+        "C1 C2 C3"
+      ],
+      [
+        "Modeling and surfacing",
+        "Place edge loops around bending regions, fix the bake topology, pack UVs and transfer detail. Deliver a deformation-ready mesh and verified texture set.",
+        "C4 C5"
+      ],
+      [
+        "Look development",
+        "Separate skin response from expression changes and check eyes, lashes and teeth under moving lights. Deliver neutral, speaking and backlit look comparisons.",
+        "C6 C7"
+      ],
+      [
+        "Character technical artist",
+        "Check garment fit across supported proportions, align seams and define visible body sections for each modular combination. Deliver a variant assembly matrix.",
+        "C8 C9"
+      ],
+      [
+        "Groom artist",
+        "Bind guides, choose strands, cards or meshes per viewing tier, then check simulation resets at teleports and cuts. Deliver groom bindings and distance variants.",
+        "C10 C11 C12"
+      ],
+      [
+        "Character effects",
+        "Simplify cloth for simulation, tune compliance and collision, and reserve costly tissue solves for useful deformation references. Deliver runtime cloth proxies and reference poses.",
+        "C13 C14 C15"
+      ]
+    ],
+    "gate": "Review extreme poses, outfit swaps, camera cuts and distance transitions on the minimum tier. Check for open seams, penetrating garments, detached grooms and missing facial detail.",
+    "recover": "Correct bind alignment and collision proxies before adding solver work. If the combined cost is too high, simplify distant hair, cloth or tissue response and preserve the close-up reference.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "rig-and-contact",
+    "title": "Rig limbs and props with stable contact and deformation",
+    "trigger": "Use when building a skeleton, switching control modes, exchanging props or correcting joint collapse.",
+    "steps": [
+      [
+        "Rigging technical director",
+        "Lock rest transforms, hierarchy, units and naming. Verify a baked round trip and a reverse solve where editable controls are needed. Deliver a rig contract and reference skeleton.",
+        "C16 C17 C18"
+      ],
+      [
+        "Animator",
+        "Use FK for gesture arcs and two-bone IK for planted endpoints. Match effector, pole and local rotations before switching, and preserve the world transform when changing parent space. Deliver a grab-and-release test clip.",
+        "C19 C20 C21 C22"
+      ],
+      [
+        "Rigging programmer",
+        "Choose a chain solver for long reaches, spline control for flexible shapes or a full-body solve when goals compete. Declare priority, limits and unreachable behavior. Deliver a constraint graph with diagnostic targets.",
+        "C23 C24 C46"
+      ],
+      [
+        "Skinning artist",
+        "Compare weighted linear skinning and dual quaternion results through twists and bends. Add targeted pose-space corrections for residual collapse or bulging. Deliver a weighted mesh and extreme-pose atlas.",
+        "C25 C26 C27"
+      ],
+      [
+        "Deformation engineer",
+        "Evaluate learned deformation only if representative reference poses justify training and runtime costs. Retain the conventional rig for fallback and deliver a held-out pose comparison.",
+        "C28 C15 C73"
+      ]
+    ],
+    "gate": "Step through both switch directions on a moving parent and near a straight limb. Compare endpoint translation, rotation, velocity and joint volume to project tolerances after export.",
+    "recover": "If all poses drift, check bind and parent transforms. If only switches pop, rematch inactive controls. Repaint weights or add a corrective for local collapse before considering a larger solver.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "capture-and-retarget",
+    "title": "Capture, clean and retarget a performance",
+    "trigger": "Use when bringing performed movement from a stage or recorded video onto playable characters.",
+    "steps": [
+      [
+        "Performance director",
+        "Identify motion purpose, prop contacts, entry and exit poses, approved uses and pickup priorities. Deliver a take list with actor, equipment and reference requirements.",
+        "C29 S32"
+      ],
+      [
+        "Capture operator",
+        "For optical work calibrate the volume, marker layout and actor. For monocular work test occlusions and camera coverage on a representative action. Deliver a calibration take and route selection.",
+        "C30 C31 C36"
+      ],
+      [
+        "Stage technician",
+        "Align timecode, frame cadence and sound. Record each take with calibration version, notes and provenance. Deliver preserved raw takes and a synchronized take manifest.",
+        "C32 C33"
+      ],
+      [
+        "Motion editor",
+        "Repair supported marker gaps and labels where applicable, solve the skeleton, then review drift and contact before smoothing. Deliver cleaned motion with ambiguous frames flagged.",
+        "C34 C35"
+      ],
+      [
+        "Animation technical artist",
+        "Align rest poses, map chains and root scale, then restore foot and prop contacts for the target proportions. Deliver retarget profiles and contact-error captures.",
+        "C37 C38"
+      ]
+    ],
+    "gate": "Compare raw and solved timing at the beginning and end. Replay representative source and target skeletons against the same floor and props, measuring slip and missed contacts.",
+    "recover": "Constant offsets suggest pose or coordinate mismatches. Accumulating timing errors require clock review. If unobserved action cannot be recovered reliably, request a pickup or keyframe the missing section explicitly.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "locomotion-and-animation",
+    "title": "Select a movement controller and integrate action animation",
+    "trigger": "Use when movement needs responsive transitions, believable foot placement or a scalable motion library.",
+    "steps": [
+      [
+        "Gameplay and animation leads",
+        "Agree who moves the root, how input affects it and which clips provide the baseline. Block key actions and deliver reference motion plus controller ownership rules.",
+        "C45 C54 G9"
+      ],
+      [
+        "Animator",
+        "For a bounded vocabulary, connect states and blend spaces, synchronize gait phases, tune aim and additive masks and choose an appropriate transition blend. Deliver a working locomotion graph.",
+        "C47 C48 C49 C50 C53"
+      ],
+      [
+        "Gameplay programmer",
+        "Define activation, cancellation and event ownership for one-shots. Ensure interrupted playback cannot erase a required gameplay event. Deliver an action timing diagram and interruption replay.",
+        "C51 C52 G17"
+      ],
+      [
+        "Animation technical artist",
+        "Match stops to remaining distance, adjust stride and orientation, fit feet to terrain and warp short traversals to validated contacts. Deliver a slope, reversal and landing test course.",
+        "C55 C56 C57 C58"
+      ],
+      [
+        "Animation systems engineer",
+        "If transitions proliferate, compare motion matching against the graph on identical inputs. Inspect the chosen poses and trajectory features. Consider learned matching when storage is the limiting cost. Deliver a search and memory comparison.",
+        "C59 C60 C61"
+      ],
+      [
+        "Research engineer",
+        "Where justified, test constrained offline generation, interactive synthesis or target-keyframe control separately. Isolate experimental graph migration from algorithm changes. Deliver candidate clips, timing traces and a rollback decision.",
+        "C62 C63 C64 C65"
+      ]
+    ],
+    "gate": "Measure command-to-pose delay, stance slip, action events, memory and CPU cost on unseen reversals and traversal interruptions. Verify the selected path in a packaged build.",
+    "recover": "Check root ownership and gait phase first. For bad search choices inspect feature weights and missing clip coverage. Fall back to an approved graph or clip if a candidate misses timing or contact constraints.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "character-physics-and-scale",
+    "title": "Recover from physical reactions and scale animation cost",
+    "trigger": "Use when integrating physical hits, damage, mounts, accessories or many simultaneous characters.",
+    "steps": [
+      [
+        "Physics artist",
+        "Fit simplified bodies, constraints and collision filters. Choose partial reactions for controlled hits and full ragdoll when control can transfer. Deliver a reaction rig and impact presets.",
+        "C66 C67"
+      ],
+      [
+        "Gameplay animator",
+        "Select a valid get-up from orientation, ground and clearance. Synchronize movement authority, damage appearance and accessory reset. Deliver a recovery graph and blocked-recovery path.",
+        "C68 C69 C72"
+      ],
+      [
+        "Animation specialist",
+        "For mounts verify gait phase and rider contact. For unusually adaptive physical actions compare a learned controller only against an existing fallback. Deliver task-specific contact and recovery clips.",
+        "C71 C70"
+      ],
+      [
+        "Runtime animator",
+        "Assign compression error by contact importance, isolate thread-safe evaluation and trace expensive nodes. Deliver compressed clips and per-stage timing captures.",
+        "C73 C74"
+      ],
+      [
+        "Performance engineer",
+        "Share compatible crowd poses and reduce distant update frequency while preserving important cues. Deliver a distance policy and representative crowd replay.",
+        "C75 E58"
+      ]
+    ],
+    "gate": "Interrupt recovery on a slope, under a low ceiling and within a crowd. Check for duplicate control, lost contacts, incorrect damage appearance and visual update gaps that hide attacks.",
+    "recover": "Resolve invalid placement and ownership before adjusting blends. If only distant or compressed clips fail, restore detail selectively on affected bones, actions or characters.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "dialogue-and-facial-performance",
+    "title": "Produce localized dialogue and believable facial acting",
+    "trigger": "Use when adding voiced lines, recording facial takes or fitting new languages to existing performances.",
+    "steps": [
+      [
+        "Narrative and voice direction",
+        "Assign stable line and revision IDs, scene conditions, addressee, emotional context and casting requirements. Deliver a directed recording script.",
+        "A9 A10 G33"
+      ],
+      [
+        "Recording engineer",
+        "Capture consistent takes with pickup notes, edit clean masters and retain alternate reads and synchronization references. Deliver an approved line manifest and source recordings.",
+        "A11 A12 C32"
+      ],
+      [
+        "Facial technical artist",
+        "Calibrate neutral and expression poses. Choose depth-based solves for detailed performances or audio-driven timing for suitable localized lines. Deliver a mapped solve and manually reviewed sample set.",
+        "C39 C40 C41"
+      ],
+      [
+        "Facial animator",
+        "Polish gaze, anticipation and mouth closures. Batch repeatable solves only after reviewing exceptions, then test face and neck transitions. Deliver approved facial clips by detail tier.",
+        "C42 C43 C44"
+      ],
+      [
+        "Dialogue integrator",
+        "Bind localized audio, facial timing, captions, priority and interruption rules to the same IDs. Keep in-world dialogue and player chat routing distinct. Deliver language packages and fallback rules.",
+        "A13 A14 A15 G34 G54"
+      ]
+    ],
+    "gate": "Test a short line, a long translation, interrupted conversation and language switch. Confirm the right actor speaks once, lip closure follows the correct take, captions match and chat controls remain independent.",
+    "recover": "Check ID and revision alignment before reprocessing. Retake missing intent, adjust phonetic timing for local errors and quarantine outliers before another batch solve.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "sound-effects-pipeline",
+    "title": "Turn recorded sounds into responsive gameplay effects",
+    "trigger": "Use when actions, environments or interface states need distinct audible feedback.",
+    "steps": [
+      [
+        "Audio director",
+        "Choose the cues a player must notice and define masking risks in quiet and busy play. Deliver a reference scene and cue priority list.",
+        "A1 A8"
+      ],
+      [
+        "Sound designer",
+        "Record or select approved source material, preserve masters and edit reusable attacks, bodies and tails. Deliver a tagged effects library with variation groups.",
+        "A2 A3"
+      ],
+      [
+        "Foley and gameplay audio",
+        "Map foot, cloth and equipment events to movement and surface. Drive impacts, scrapes and breakage by contact state with repeat suppression. Deliver an event-to-material map.",
+        "A4 A5 C52"
+      ],
+      [
+        "Technical sound designer",
+        "For machinery smooth speed and load controls. For ambience layer a bed with nearby emitters and entry or exit fades. Deliver continuous sound states with stop conditions.",
+        "A6 A7"
+      ],
+      [
+        "Audio programmer",
+        "Tie start, update and stop to object ownership, cap repeated voices and preserve essential cues during bursts. Deliver a stress replay and voice allocation trace.",
+        "A36 A37"
+      ]
+    ],
+    "gate": "Repeat a route across surfaces, rapidly open and close menus and despawn emitting objects. Confirm one cue per intended event, no continuing orphan loops and audible critical warnings.",
+    "recover": "Separate duplicate game events from multiple audio voices. Fix lifetime handling first, then adjust variation, prioritization and masking on the same recorded route.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "interactive-score-integration",
+    "title": "Connect adaptive score assets to gameplay state",
+    "trigger": "Use when supplied or approved score assets must respond to changing gameplay and survive interruptions.",
+    "steps": [
+      [
+        "Music designer",
+        "Identify gameplay states, entry and exit conditions, priority and acceptable response delay. Deliver a spotting map with transitions that require immediate response or musical alignment.",
+        "A16"
+      ],
+      [
+        "Music editor",
+        "Check stem start points, duration, level relationships, loop regions and tail treatment against the approved mix. Deliver aligned assets with a timing manifest.",
+        "A17"
+      ],
+      [
+        "Interactive audio designer",
+        "Use synchronized layers for intensity changes, section transitions for structural changes or a bounded combination. Deliver a transition matrix including unexpected reversals.",
+        "A18 A19"
+      ],
+      [
+        "Audio programmer",
+        "Schedule quantized changes against the audio clock, define late-request behavior and suppress stale requests. Deliver a timing trace for rapid state changes.",
+        "A20"
+      ],
+      [
+        "Gameplay integrator",
+        "Specify pause, death, loading, checkpoint and restore policy. Reconcile active playback with current game state. Deliver a state restoration test scene.",
+        "A21 E97"
+      ]
+    ],
+    "gate": "Trigger changes just before and after a musical boundary, reverse immediately and reload a checkpoint. Verify transitions respect the selected timing rule without doubled playback, gaps or stale intensity.",
+    "recover": "If stems drift, compare source alignment and clock conversions. If states oscillate, add entry and exit thresholds or a minimum hold for nonurgent changes before editing assets.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "spatial-acoustics",
+    "title": "Scale spatial sound from attenuation to acoustic simulation",
+    "trigger": "Use when sound direction, distance or obstruction conflicts with player expectations.",
+    "steps": [
+      [
+        "Audio designer",
+        "Choose listener position and orientation relative to camera and avatar. Establish dry distance curves with nearby, far and obstructed references. Deliver a repeatable listening route.",
+        "A22"
+      ],
+      [
+        "Spatial audio programmer",
+        "Compare binaural rendering for headphones, channel beds or objects for supported outputs and ambisonics for rotating environmental fields. Deliver routing presets with a fallback mix.",
+        "A23 A24 A25"
+      ],
+      [
+        "Environment audio artist",
+        "Assign acoustic surfaces and map doors and openings. Distinguish direct obstruction, through-material transmission and indirect routes around corners. Deliver an acoustic proxy map.",
+        "A26 A27"
+      ],
+      [
+        "Mix engineer",
+        "Balance directional early reflections with late room energy and crossfade regions without obscuring dialogue. Deliver open-door, closed-door and doorway captures.",
+        "A28 A32"
+      ],
+      [
+        "Acoustics engineer",
+        "If the baseline misses important propagation or exceeds its budget, compare precomputed wave responses or an experimental learned representation. Deliver a memory, lookup and invalidation report.",
+        "A29"
+      ]
+    ],
+    "gate": "Repeat the listening route facing different directions and on supported output types. Check credible distance, continuous doorway transitions, moving-door response and intelligibility of required cues.",
+    "recover": "Bypass room effects and verify listener pose and direct routing first. Restore transmission, openings and reverberation one at a time. Use a dynamic fallback when baked data becomes stale.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "mix-and-delivery",
+    "title": "Approve a game mix under actual runtime budgets",
+    "trigger": "Use before shipping a mix or when sound cuts out, clips, stalls or fails on an output change.",
+    "steps": [
+      [
+        "Mix engineer",
+        "Set bus ownership and headroom, prioritize concurrent snapshots and tune speech ducking with release behavior. Deliver a routing diagram and stress mix.",
+        "A30 A31 A32"
+      ],
+      [
+        "Audio QA",
+        "Measure representative quiet, action, dialogue and interface routes with the meter revision and delivery requirements recorded separately. Test dynamic-range options and endpoint changes. Deliver a loudness and device report.",
+        "A33 A34 A35"
+      ],
+      [
+        "Audio programmer",
+        "Inspect event lifetimes and voice priorities before choosing resident versus streamed assets. Measure codec cost, headroom and starvation during traversal. Deliver a voice and memory budget with prefetch triggers.",
+        "A36 A37 A38 A39"
+      ],
+      [
+        "Build engineer",
+        "Package required banks and language dependencies, check clean and patched installations and detect stale event references. Deliver a versioned bank manifest.",
+        "A40 P39 P44"
+      ],
+      [
+        "Runtime QA",
+        "Capture callback timing, output latency and audible regressions under simultaneous scene load and device switching. Deliver comparative captures and release findings.",
+        "A41 A42"
+      ]
+    ],
+    "gate": "On representative targets, the tested routes satisfy the project's delivery limits, required cues remain audible and the stress captures show no unexpected starvation, callback deadline misses or orphan voices.",
+    "recover": "If only cold loads fail, inspect bank dependencies and prefetch. For sustained overruns isolate voice counts, decoding and processing. If meters pass but warnings disappear, revisit masking and priority before raising output level.",
+    "group": "Design, characters, cinematics and sound"
+  },
+  {
+    "slug": "choose-renderer",
+    "title": "Choose an engine, renderer and minimum device",
+    "trigger": "A first playable or migration has hard distribution, staffing, device, memory or refresh constraints.",
+    "steps": [
+      [
+        "Design and tech leads",
+        "Select one hero scene, one stress route and one unskippable interaction. Agree on presentation, response and loading targets in a baseline capture plan.",
+        "P4 P5 E16"
+      ],
+      [
+        "Platform engineering",
+        "Map engine and SDK revisions, packaging requirements, feature tiers, drivers and XR runtimes into a capability matrix.",
+        "X1 X2 X3 X4 T21"
+      ],
+      [
+        "Graphics",
+        "Build the smallest equivalent forward and deferred variants the product might actually use. Compare multisampling, transparency, custom shaders and stereo in matching captures.",
+        "R6 R22 R46"
+      ],
+      [
+        "Production and QA",
+        "Cost migration, fallbacks and build maintenance. Record the chosen path, unsupported features and upgrade triggers in a signed decision record.",
+        "P32 S12 P47"
+      ]
+    ],
+    "gate": "Every required view and material renders on a minimum target and the representative slice loads from a clean package within agreed limits.",
+    "recover": "Disable optional features one at a time and isolate engine changes in a branch. Keep the prior baseline while unsupported targets remain unresolved.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "visual-direction",
+    "title": "From a visual brief to an approved in-game art benchmark",
+    "trigger": "A scene has a player goal, emotional intent and a camera but no reliable visual target.",
+    "steps": [
+      [
+        "Art direction",
+        "Annotate value structure, shapes, palette, materials and movement in reference sheets. Record usage rights and exclusions in the visual brief.",
+        "W1 W3 P26"
+      ],
+      [
+        "Level design and concept art",
+        "Draw multiple value thumbnails over a measured blockout from the entrance, reverse path and active camera. Mark the intended first read in selected keyframes.",
+        "W2 G27 G28"
+      ],
+      [
+        "Environment and technical art",
+        "Turn the keyframes into reusable parts, hero objects, moving pieces and gameplay constraints in model sheets with a content budget.",
+        "W4 W6 P6"
+      ],
+      [
+        "Lighting and QA",
+        "Build a representative neutral and dramatic lighting rig. Archive fixed view captures, settings, scale cues and a measured low-tier benchmark scene.",
+        "W5 R32 G53"
+      ]
+    ],
+    "gate": "A second artist can match an asset, and first-time players recognize the intended route and danger under both lights.",
+    "recover": "If the route disappears, fix silhouette and value grouping before grading. If it misses budget, simplify the most expensive repeated part and repeat the same cameras.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "mesh-to-game",
+    "title": "Build, bake, import and revise a modular prop",
+    "trigger": "A prop must match a kit, survive reimport and carry collision, materials or sockets.",
+    "steps": [
+      [
+        "Modeling",
+        "Set units, forward direction, pivot and module dimensions, then split silhouette features from surface detail in a high and low mesh pair.",
+        "W6 W7 W11"
+      ],
+      [
+        "Surfacing",
+        "Pack UVs and trims for the intended distance. Freeze triangulation, agree on tangent basis and match source parts by name in a reviewed projection bake.",
+        "W9 W10 R16"
+      ],
+      [
+        "Pipeline",
+        "Resolve a pinned version of sources, layer overrides and supported exports. Publish a manifest with USD stages or glTF and FBX payloads as applicable.",
+        "W12 W13 X5 T12"
+      ],
+      [
+        "Technical art",
+        "Validate sockets, collision, bounds and material IDs, then apply detail decals with explicit receivers and lifetimes in a placed test asset.",
+        "W15 T11 E34"
+      ],
+      [
+        "Tools and QA",
+        "Change one source element, reimport and compare overrides, nearby modules and generated dependencies in a revision report.",
+        "T13 T14 P35"
+      ]
+    ],
+    "gate": "The seam, moving hinge, mirrored tangent, coarse mip and collision proxy all behave in a cooked scene after reimport.",
+    "recover": "Isolate the first broken handoff with an asymmetric reference mesh. Repair the authoritative source or importer and regenerate its dependents.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "scanned-assets",
+    "title": "Choose a scan, mesh or Gaussian reconstruction",
+    "trigger": "A captured place or object needs a usable runtime representation.",
+    "steps": [
+      [
+        "Capture",
+        "Plan overlap, reference scale, coverage, exposure and rights. Save source images and calibration alongside a reconstruction log.",
+        "W8 P26"
+      ],
+      [
+        "Technical art",
+        "For interactive relighting or contact, test a cleaned mesh and proxies. For constrained scenic views, compare a bounded Gaussian capture. Record the valid camera envelope and unsupported interactions.",
+        "W7 W40 E34"
+      ],
+      [
+        "Research and art",
+        "If the ordinary representation fails a required edit, test a relightable model only within an evaluation branch. Retain the approved capture and matched-view comparisons.",
+        "W41 S33 S34"
+      ],
+      [
+        "Integration",
+        "Test occlusion, shadow behavior, reflection coverage, loading and collision under moving lights and objects. Hand off a proxy map and fallback asset.",
+        "L23 L50 W21"
+      ]
+    ],
+    "gate": "The player never enters an unsolved region and each required physical or lighting interaction has an identified owner.",
+    "recover": "Constrain the camera only if the design permits. Otherwise replace the failed region with geometry or an authored representation.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "material-pipeline",
+    "title": "Carry a surface from a DCC package into the renderer",
+    "trigger": "A material differs between tools, shimmers at distance or creates too many permutations.",
+    "steps": [
+      [
+        "Look development",
+        "Define supported MaterialX nodes and OpenPBR parameters, texture transfer functions, units, channel packing and renderer approximations in a material contract.",
+        "X6 R13 R14"
+      ],
+      [
+        "Shading",
+        "Compare direct and environment response for grazing highlights, coats, brushed surfaces, fabrics and skin. Approve only required lobes in a neutral-light turntable.",
+        "R15 R18 R19"
+      ],
+      [
+        "Technical art",
+        "Set texture compression, normal filtering, alpha mip coverage and specular antialiasing. Compare native formats and portable containers in cooked samples.",
+        "R17 R20 X7"
+      ],
+      [
+        "Pipeline and rendering",
+        "Separate uniforms from combinations that compile new code. Measure shader variants, residency and sample costs with conventional and virtual textures. Publish a tier matrix.",
+        "W14 R11 R21"
+      ],
+      [
+        "Research",
+        "If residency still dominates, compare neural texture compression cost, load time and visual error against the saved block-compressed baseline in a pilot report.",
+        "R43"
+      ]
+    ],
+    "gate": "The same approved asset preserves orientation, apparent roughness and silhouette under near, distant and oblique views on target devices.",
+    "recover": "Check raw sampled channel values before retuning the material. Remove unsupported shader combinations or restore native textures when decode cost exceeds the saving.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "terrain-biomes",
+    "title": "Populate a streaming landscape without breaking play",
+    "trigger": "A playable terrain needs vegetation, roads, dressing, distant proxies and stable regeneration.",
+    "steps": [
+      [
+        "World building",
+        "Block macro terrain, overhangs, shore, roads and play corridors. Freeze collision and exclusion zones in a terrain mask set.",
+        "W17 G27"
+      ],
+      [
+        "Procedural art",
+        "Seed biome distributions per cell, separate interactive plants from scalable decoration and constrain hero objects. Save generated IDs, placement rules and overrides.",
+        "W18 W19 W23"
+      ],
+      [
+        "Technical art",
+        "Blend terrain writers and mesh readers, add wind with correct previous poses and bounds, then inspect generated shadow and motion captures.",
+        "W16 W20 R24"
+      ],
+      [
+        "Streaming",
+        "Build revisioned distant proxies and compare automated detail reduction with authored landmarks. Deliver a per-tier residency and streaming manifest.",
+        "W21 W22 E27 E30"
+      ],
+      [
+        "QA",
+        "Regenerate cells out of order, reload state and traverse at maximum approach speed. Attach broken seeds and cell coordinates to a world test report.",
+        "E28 P51"
+      ]
+    ],
+    "gate": "Regeneration leaves critical cover, navigation, quest state, landmark silhouettes and sightlines intact at reduced density.",
+    "recover": "Restore the affected seed and exclusion mask, regenerate only invalidated cells and retest boundary crossings before rebuilding the full world.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "weather-water",
+    "title": "Coordinate sky, water, weather, fog and scene lighting",
+    "trigger": "A weather system, time change or water crossing affects several departments.",
+    "steps": [
+      [
+        "Lighting",
+        "Define sun direction, atmosphere, sky contribution, low and high altitude views, cloud coverage and ground shadows in reference states.",
+        "W24 W26 L28"
+      ],
+      [
+        "Effects",
+        "Integrate frustum fog, local volumes and light shafts. Match direct and ambient responses during state changes in a transition replay.",
+        "W25 W27"
+      ],
+      [
+        "Water and physics",
+        "Coordinate wave motion and buoyancy. Separate deep transmission, refraction and reflected sky from small surface detail. Supply a shared surface query and waterline test.",
+        "W28 L27 E39"
+      ],
+      [
+        "Gameplay and audio",
+        "Bind shelter, wet surfaces, interior transitions and local ambience to the authoritative weather state. Record persistence and camera-crossing behavior.",
+        "A7 G35 R33"
+      ],
+      [
+        "Review",
+        "Compare a storm chase, interior doorway and underwater crossing on all tiers. Deliver matched clips and profiler captures.",
+        "P52 E18"
+      ]
+    ],
+    "gate": "Visibility, navigation, buoyancy and weather transitions agree across reloads and tiers. Fog trails and reflection jumps stay within accepted tolerances.",
+    "recover": "Isolate state timing from optical artifacts. Simplify the volume grid, secondary waves or reflection path before degrading required gameplay cues.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "combat-vfx",
+    "title": "Build readable effects from a gameplay event",
+    "trigger": "A hit, hazard, spell or destruction event needs repeatable timing and scalable presentation.",
+    "steps": [
+      [
+        "Combat design",
+        "Mark anticipation, active interval, impact and end of hazard in a timing sheet linked to one gameplay event identity.",
+        "W29 W39 G17"
+      ],
+      [
+        "Effects",
+        "Choose sprite, ribbon or mesh per silhouette. Allocate CPU or GPU simulation, pooled ownership, lifetime and bounds in an effect prefab.",
+        "W30 W31 W32"
+      ],
+      [
+        "Physics and audio",
+        "Separate decorative particle collisions from authoritative contacts. Batch impact records and tie marks, sound and surfaces to the same event stream.",
+        "W37 W38 A36"
+      ],
+      [
+        "Simulation",
+        "For gases or liquids compare live grids, flipbooks and sparse volumes. Define coordinate transforms and compositing order in a runtime bake or volume preset.",
+        "W33 W34 W35 X10"
+      ],
+      [
+        "QA",
+        "Stress overlapping effects, skips, off-camera hits and minimum quality. Save per-tier timings and warning visibility evidence.",
+        "W36 G56"
+      ]
+    ],
+    "gate": "Every damaging interval has a readable cue even when cosmetic layers are suppressed. Reused instances keep no stale marks or delegates.",
+    "recover": "Reduce translucent coverage, simulation depth or lingering tails. If cues still fail, return to the timing sheet and separate active danger from decoration.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "indirect-light",
+    "title": "Choose global illumination under movement and changing lights",
+    "trigger": "A room, city or procedural world needs indirect diffuse light within a measured budget.",
+    "steps": [
+      [
+        "Lighting",
+        "Fix exposure and isolate direct and indirect views. Converge a matching reference crop when feasible. Publish neutral and saturated bounce tests.",
+        "L1 L10 R32"
+      ],
+      [
+        "Baking",
+        "If light and geometry are predictable, compare lightmaps, volume probes, GPU bake iteration and discrete probe scenarios. Record required UV, bake, streaming and memory work.",
+        "L2 L3 L46 L52"
+      ],
+      [
+        "Rendering",
+        "For dynamic bounce compare DDGI update budgets, distance fields, voxel approaches and surface samples. Record visible geometry assumptions, leak tests and update latency.",
+        "L5 L6 L7 L53 L38"
+      ],
+      [
+        "Engine integration",
+        "For supported Lumen projects inspect surface cache coverage and compare software and hardware tracing. Isolate the screen-space contribution before adding local SSGI or SSIL. Define which estimator owns each contribution.",
+        "L8 L9 L4 L54"
+      ],
+      [
+        "Research",
+        "Only if a measured weakness remains, compare sparse cascades, a per-frame radiance cache or learned caching against the same primary workload and retained fallback.",
+        "L45 L12 L11"
+      ]
+    ],
+    "gate": "The same test remains plausible after a rapid turn, light toggle, teleport and thin-wall traversal. Record lag and cost including cache updates.",
+    "recover": "Restore single ownership for missing or doubled bounce. Change probe density or scene representation locally before raising global quality.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "occlusion",
+    "title": "Diagnose floating objects, dark halos and over-dark corners",
+    "trigger": "Small contacts feel absent or surfaces become implausibly black when AO is enabled.",
+    "steps": [
+      [
+        "Materials",
+        "Inspect direct, indirect and baked cavity components separately. Draw the missing distance range and ownership of directional or glossy occlusion in a pass inventory.",
+        "L13 L17 L34"
+      ],
+      [
+        "Rendering",
+        "Compare SSAO or adaptive compute AO, horizon techniques and GTAO at matched radius, output remap and resolution. Save timings and edge crops.",
+        "L14 L15 L16"
+      ],
+      [
+        "Implementation",
+        "If thin features cause dark streaks, test XeGTAO sampling and visibility bitmasks on a slatted divider. Record which unseen directions remain unknowable.",
+        "L55 L56"
+      ],
+      [
+        "Ray tracing",
+        "If off-screen blockers matter, compare ray-traced AO with existing traced GI. For a research branch, compare blocker reuse with ordinary denoising at equal work.",
+        "L18 L57 L43"
+      ]
+    ],
+    "gate": "Turning off a source eliminates only its intended contribution. A moving hand near a bright wall produces no conspicuous halo or nonphysical direct darkening.",
+    "recover": "Reduce the redundant term or limit its radius. If the missing detail belongs to one source, prefer a contact shadow tied to that light.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "reflection-stack",
+    "title": "Make mirrors, wet streets and glass survive camera turns",
+    "trigger": "A shiny surface loses objects, changes brightness or sorts glass incorrectly.",
+    "steps": [
+      [
+        "Look development",
+        "Separate transmission, diffuse bounce and glossy reflection. Validate roughness and thickness against neutral reference materials.",
+        "L54 R14 L27"
+      ],
+      [
+        "Rendering",
+        "Choose environment capture fallback, screen hits and optional stochastic glossy sampling. Expose hit confidence and source selection as debug colors.",
+        "L19 L20 L21"
+      ],
+      [
+        "Graphics",
+        "For a flat mirror compare a second clipped view with a ray-traced path. Budget secondary shading and specify normalized weights or exclusive arbitration for all paths.",
+        "L22 L23 L24"
+      ],
+      [
+        "Transparency",
+        "Check alpha convention, layer order, approximations for densely overlapping panes and interaction with scene-color fetches. Hand off a tested glass and water composite.",
+        "L25 L26 L27"
+      ]
+    ],
+    "gate": "A subject leaving screen space fades into the intended fallback without visible energy jumps, illegal hidden layers or stale histories.",
+    "recover": "Disable one estimator at a time. Fix the coverage, hit confidence or pass ordering before changing authored reflectance.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "direct-shadows",
+    "title": "Scale direct lights and contact-hardening shadows",
+    "trigger": "A sun or many practical lights need a stable visibility solution.",
+    "steps": [
+      [
+        "Lighting",
+        "Calibrate source units, size, exposure, profile axis and area response. Create an unshadowed fixture rack for light-shape comparisons.",
+        "L28 L44 L29"
+      ],
+      [
+        "Raster rendering",
+        "Compare shadow-map bias and PCF, distance cascades, moment filtering, virtual pages and variable penumbra PCSS. Log resolution loss, bleeding, page churn and kernel cost.",
+        "L30 L31 L32 L33 L47"
+      ],
+      [
+        "Graphics",
+        "Use short light-specific contact detail or traced visibility only where the missing contribution warrants it. Deliver moving-blocker and deformation captures.",
+        "L34 L35"
+      ],
+      [
+        "Many-light integration",
+        "Profile light lists against reservoir selection or a supported stochastic lighting system with the same emitters. Record noise, latency, and update cost for the worst overlap.",
+        "L36 L37 R6"
+      ]
+    ],
+    "gate": "No detached contacts, major cascade seam or persistent denoiser trails at the chosen tier. Moving foliage and light switches remain inside budget.",
+    "recover": "Limit invalidation and shadowed influence, then remeasure. If reuse is unstable, retain deterministic lighting for critical readable sources.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "ray-sampling",
+    "title": "Move a noisy ray or path tracer toward production",
+    "trigger": "A reference path exists and an artifact or budget failure has been reproduced.",
+    "steps": [
+      [
+        "Graphics",
+        "Measure geometry build, update, trace, shading and scratch cost independently. Evaluate reordering only for demonstrated divergence. Save the acceleration and execution trace.",
+        "L50 L51 E18"
+      ],
+      [
+        "Rendering research",
+        "Start with consistent probability measures, multiple importance sampling and decorrelated sampling patterns. Compare converged energy before optimizing variance.",
+        "L48 L49 L10"
+      ],
+      [
+        "Sampling",
+        "For indirect noise trial path reuse, enhanced reconnection and changing-LOD correspondence. For newly uncovered pixels compare multi-layer reuse against fresh rays. Write comparisons by failure class.",
+        "L39 L40 R45 L41"
+      ],
+      [
+        "Reconstruction",
+        "Test adaptive ray rate, signal-specific denoising and supported joint reconstruction against an identical input trajectory. Record unfiltered signals and disocclusion error.",
+        "L42 L43 R29"
+      ]
+    ],
+    "gate": "Measure energy error across independent seeds, temporal lag after a cut, total frame cost, peak memory and failure frequency on the minimum target.",
+    "recover": "Keep the independent sampler and a clean history reset. If the mean shifts, fix probability and validation logic before filtering.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "geometry-pipeline",
+    "title": "Design a frame graph and visible geometry path",
+    "trigger": "A GPU capture shows bandwidth, draw submission, visibility or synchronization costs.",
+    "steps": [
+      [
+        "Rendering",
+        "Identify declared reads, writes, transient lifetimes, queue waits and serialization points. Save a version with aliasing disabled for comparison.",
+        "R1 R2 T28"
+      ],
+      [
+        "Visibility",
+        "Check reverse depth conventions, frustum bounds, occlusion tests and the total cost of a depth prepass. Record a teleport and occluder-turn replay.",
+        "R3 R4 R5"
+      ],
+      [
+        "Geometry",
+        "Compare G-buffer and visibility-buffer traffic. For supported paths test meshlet culling, virtualized clusters or compute tessellation. Keep a proxy or conventional path where required.",
+        "R7 R8 R9 R10"
+      ],
+      [
+        "Platform",
+        "Capture variants, first use, tier changes and device limits. Publish independent frame, memory and cold-start results for each candidate.",
+        "R11 R12 T21"
+      ]
+    ],
+    "gate": "No geometry disappears during fast motion. Matching output survives serial execution, resource lifetime debugging and clean-cache traversal.",
+    "recover": "Restore the simplest correct visibility path. Isolate one optimization per replay and revert the first one that changes correctness or regresses the limiting target.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "temporal-image",
+    "title": "Fix trails, shimmer and uneven motion",
+    "trigger": "Players report blurry fences, particle ghosts, smeared faces or poor input response at high displayed FPS.",
+    "steps": [
+      [
+        "Rendering",
+        "Compare native spatial AA, temporal AA and reconstruction at locked exposure. Save static, panning, cut and disocclusion crops without motion blur.",
+        "R22 R23 R40"
+      ],
+      [
+        "Animation and VFX",
+        "Audit previous transforms, jitter units, camera resets and translucent masks. Overlay reprojected edges and unreliable history.",
+        "R24 R25"
+      ],
+      [
+        "Graphics",
+        "Compare built-in temporal resolution, supported ML upscaling and platform options with one primary upscale. Match input scale, sharpening and exposure in captures.",
+        "R26 R27 R28"
+      ],
+      [
+        "Presentation",
+        "Record generated frames separately from real presentation, simulation and input latency. Review an optional neural appearance path against authored subjects and HUD identity.",
+        "R30 R44 E19"
+      ]
+    ],
+    "gate": "Stable details survive both a static frame and fast motion. Latency and legibility pass on target hardware at the actual base rate.",
+    "recover": "Revert to known-good inputs and test the failing material alone. Restore native or spatial fallback if history or SDK assumptions cannot be met.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "post-color",
+    "title": "Finish exposure, grading, lens effects and display delivery",
+    "trigger": "The game needs consistent shots across gameplay, cinematics, HDR, SDR and capture.",
+    "steps": [
+      [
+        "Color pipeline",
+        "Document source primaries, transforms, EXR channels, display targets and a known chart. Save a scene-linear master with a managed viewing configuration.",
+        "R31 X8 X12"
+      ],
+      [
+        "Lighting",
+        "Match manual exposure, metering, adaptation, pre-exposure and local contrast. Approve a dark-to-bright reference replay before grading.",
+        "R32 R33"
+      ],
+      [
+        "Colorist",
+        "Balance shots, test LUT domain and volume blends, verify actual tone mapping and HDR signaling. Deliver separate SDR and HDR checks with a clipping ramp.",
+        "R34 R35 R36 R37"
+      ],
+      [
+        "Camera and effects",
+        "Integrate bloom, flare, focal blur, motion blur, grain, vignette and optional lens distortion only where purposeful. Keep stencil highlights and UI readable in a reduced-effects preset.",
+        "R38 R39 R40 R41 R42"
+      ],
+      [
+        "Editorial and localization",
+        "Round-trip cut timing, encoded movies, caption layout and locale-sensitive text. Supply reference clips and timecoded differences.",
+        "X9 X11 X13 G54"
+      ]
+    ],
+    "gate": "No clipped narration, lost shadow detail, unstable UI brightness or unwanted hue changes across cameras and encodes. Confirm on real displays when available.",
+    "recover": "Trace the first incorrect sample across texture, lighting, grading, output and capture. Remove any duplicated transform before regrading.",
+    "group": "Visual art and rendering"
+  },
+  {
+    "slug": "runtime-state-ownership",
+    "title": "Give a gameplay feature one owner",
+    "trigger": "A new ability or persistent actor crosses respawn, scene loading or editor preview boundaries.",
+    "steps": [
+      [
+        "Gameplay engineering",
+        "Separate account preferences, encounter state and per-body effects, then assign initialization, teardown and transform ownership in a lifetime diagram.",
+        "E1 E2"
+      ],
+      [
+        "Engine engineering",
+        "Choose actors for individually authored behavior or chunked entities for measured bulk iteration. Put any structural changes after their readers in a mutation schedule.",
+        "E3 E4"
+      ],
+      [
+        "Game design and engineering",
+        "Define required and blocked tags, activation costs, interruption and refund rules in an ability transition table.",
+        "E7"
+      ],
+      [
+        "Runtime integration",
+        "Retain only owned assets, check observer handles after async work and publish committed changes once. Record subscription cleanup and reentrant behavior in an event trace.",
+        "E5 E6"
+      ],
+      [
+        "Editor integration",
+        "When preview and simulation share editable data, publish complete revisions to background readers and retain the prior version in a snapshot history.",
+        "E8"
+      ]
+    ],
+    "gate": "Cancel a charged move during travel and respawn twice. One input creates one effect, the old body receives no events and the resource total follows the agreed refund rule.",
+    "recover": "Find the earliest unexpected state write or callback in the trace. Move that write back to its lifetime owner and rerun with a delayed asset completion.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "simulation-replay",
+    "title": "Make simulation timing reproducible",
+    "trigger": "Motion differs across render rates, pause introduces jumps, or a parallel simulation produces inconsistent replays.",
+    "steps": [
+      [
+        "Gameplay engineering",
+        "Choose a simulation step, separate presentation and menu clocks, and define catch-up limits, debt handling and interpolation resets in a timing contract.",
+        "E9 E10"
+      ],
+      [
+        "Systems engineering",
+        "Order input, physics, resolved contacts, camera and effects by actual dependencies. Mark independent work and completion boundaries on a frame graph.",
+        "E11 E12"
+      ],
+      [
+        "Performance engineering",
+        "Measure scheduling overhead and blocked workers. Batch tiny jobs first and trial cooperative waits only for persistent starvation, recording a before-and-after worker trace.",
+        "E12 E13"
+      ],
+      [
+        "Simulation engineering",
+        "Give gameplay randomness its own stream, order conflicting results by stable keys and capture state hashes at agreed ticks in a determinism log.",
+        "E14"
+      ],
+      [
+        "Quality engineering",
+        "Record initial state, build, seed, tick-indexed commands and external events, then restore mid-contact and hand off a replay fixture.",
+        "E15"
+      ]
+    ],
+    "gate": "Replay at 30, 60 and 120 rendered frames per second. Compare agreed state at identical simulation ticks and after restoration, including the first tick after pause.",
+    "recover": "Locate the first divergent tick. Replay it with serialized jobs, then restore concurrency one dependency at a time. If only displayed poses jump, inspect presentation history resets.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "hitch-and-thermal-triage",
+    "title": "Separate a frame hitch from sustained slowdown",
+    "trigger": "A target-device route stutters, loses performance as the device warms, or exceeds its memory budget.",
+    "steps": [
+      [
+        "Performance QA",
+        "Capture identical cold, warm and sustained runs. Mark input, presentation cadence and worst bursts in a frame-time report.",
+        "E16 E19 T34"
+      ],
+      [
+        "CPU and graphics engineering",
+        "Follow the late presentation back through CPU work, waits, GPU queues and transfers. Attach build symbols and frame identifiers to a critical-path trace.",
+        "E17 E18"
+      ],
+      [
+        "Memory engineering",
+        "Compare before, peak and post-route allocations with GPU residency. Classify reclaimable caches, transient overlaps and retained resources in a memory ledger.",
+        "E22 E23 T35"
+      ],
+      [
+        "Runtime engineering",
+        "For proven allocation churn, test lifetime-bounded scratch or resettable pools. For a measured hot loop, test independent SIMD batches against the scalar path and deliver a single-change benchmark.",
+        "E20 E21 E24"
+      ],
+      [
+        "Mobile engineering",
+        "Where supported, correlate thermal headroom, real CPU work duration and active refresh mode. Trial one change to quality, work hints or pacing and record a sustained-device trace.",
+        "T32 T33 T34"
+      ],
+      [
+        "Performance QA",
+        "Repeat the route at matched quality and duration. Compare p99, longest over-budget burst, peak memory and input response in a regression report.",
+        "E16 E19 E22"
+      ]
+    ],
+    "gate": "The target hardware meets the agreed interval, memory and input limits over the representative route and sustained run. Verify a quality change does not erase required gameplay cues.",
+    "recover": "If only the median improves, inspect the first long burst and preceding submissions. If warm runs regress, restore the baseline and isolate temperature, memory and refresh changes.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "world-streaming-readiness",
+    "title": "Make streamed destinations safe to enter",
+    "trigger": "Fast travel, rapid traversal or a mission variant exposes missing terrain, invisible collision or load spikes.",
+    "steps": [
+      [
+        "Content engineering",
+        "Group stable asset IDs by use, inspect hard references across cells and record required activation groups in a dependency map.",
+        "E25 E27"
+      ],
+      [
+        "World engineering",
+        "Define cell-relative conversions for physics, visuals and saves. Tie variant activation and proxy rebuilds to source revisions in a world-state manifest.",
+        "E29 E30 E31"
+      ],
+      [
+        "Storage engineering",
+        "Measure cooked package size, request latency and decode contention for supported CPU and GPU paths. Retain unchanged originals and hand off an I/O comparison.",
+        "E32 E33"
+      ],
+      [
+        "Streaming engineering",
+        "Separate speculative from mandatory reads, keep buffers alive until completion and reject stale callbacks by requester generation. Document the cancellation sequence.",
+        "E26 E32"
+      ],
+      [
+        "Level integration",
+        "Start look-ahead from maximum speed times measured high-percentile load-to-ready seconds plus margin. For teleports, prepare the destination separately and publish explicit visibility, collision and navigation readiness signals.",
+        "E27 E28 E54"
+      ]
+    ],
+    "gate": "Teleport from a cold cache, reverse direction at top speed and switch a world variant mid-load. No stale cell activates and required collision and navigation exist when control resumes.",
+    "recover": "Hold the player at the last valid location if readiness fails. Trace the first late dependency and distinguish I/O delay from decoding, activation, stale proxies or coordinate conversion.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "contact-solver",
+    "title": "Diagnose penetration, jitter and missed contacts",
+    "trigger": "Characters snag, fast bodies tunnel, or an articulated assembly drifts under load.",
+    "steps": [
+      [
+        "Technical art",
+        "Cook moving and static collision proxies, assign simulation and query roles, and confirm mass, inertia and center of mass in a collision inspection scene.",
+        "E34 E39"
+      ],
+      [
+        "Physics engineering",
+        "Visualize broad-phase candidates and filters before inspecting narrow-phase normals, separations and cached contacts. Hand off a failing pair trace.",
+        "E35 E36"
+      ],
+      [
+        "Gameplay physics",
+        "Choose ray, overlap or shape sweep by query intent. Test continuous detection for fast body pairs and capsule motion relative to moving supports in a traversal fixture.",
+        "E37 E38 E43"
+      ],
+      [
+        "Physics engineering",
+        "Align anchors and limits, then compare substeps, iterations and warm starts at the same time budget. Reserve alternative solvers such as AVBD for a measured constraint failure and record a solver comparison.",
+        "E40 E41 E44"
+      ],
+      [
+        "Gameplay integration",
+        "Consume resolved events at a safe step boundary, validate body IDs and record wake, sleep and repeated contact transitions in an event log.",
+        "E42"
+      ]
+    ],
+    "gate": "Exercise a fast thin-wall crossing, moving support, joint limit and resting stack. Compare penetration, drift, wake count and step time against the agreed limits.",
+    "recover": "If a pair never enters narrow phase, revisit proxies and filters before solver tuning. If contacts exist, isolate constraint error in the smallest reproducible stack.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "vehicle-impact-destruction",
+    "title": "Coordinate vehicle handling and breakable scenery",
+    "trigger": "A vehicle must handle different surfaces, lose parts or break a gameplay-relevant structure.",
+    "steps": [
+      [
+        "Vehicle physics",
+        "Filter self-hits, inspect wheel travel and derive damping from relative contact motion. Plot compression and wheel load in a suspension trace.",
+        "E45"
+      ],
+      [
+        "Handling design",
+        "Tune gearing, torque distribution, slip and combined grip on matched road sections. Deliver stopping distance and cornering measurements in a surface response table.",
+        "E46"
+      ],
+      [
+        "Gameplay and networking",
+        "When parts detach, update force producers, collision and replicated module state together. Publish a damage transition diagram.",
+        "E47"
+      ],
+      [
+        "Destruction art and physics",
+        "Group pieces around supports, define strain thresholds and tune release separately from debris motion. Deliver a repeatable impact fixture.",
+        "E48 E49"
+      ],
+      [
+        "Effects and integration",
+        "Choose live simulation for consequential motion or cached playback for repeatable visuals. Preserve structural collision independently and hand off a fragment retirement policy.",
+        "E50"
+      ]
+    ],
+    "gate": "Replay matching impacts on two surfaces. Detached wheels contribute no force, a broken opening has matching collision on both peers and repeated impacts return fragment counts to budget.",
+    "recover": "Disable decorative fragments, compare force and structural traces at the first divergence, then restore visual layers only after authoritative geometry and movement agree.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "navigation-crowds",
+    "title": "Route individuals and crowds through changing spaces",
+    "trigger": "An agent fails to reach a goal or many agents congest a shared destination.",
+    "steps": [
+      [
+        "Level and navigation engineering",
+        "Bake traversal surfaces from collision using real actor dimensions. Mark conditional links and dynamic tile changes on a connectivity overlay.",
+        "E51 E54"
+      ],
+      [
+        "AI engineering",
+        "Choose A* with an appropriate heuristic, Dijkstra for a cost reference or a reverse flow field for shared destinations. Deliver a route cost comparison.",
+        "E52 E56"
+      ],
+      [
+        "Movement engineering",
+        "Constrain smoothing to the valid corridor, select one compatible avoidance method and define recovery for blocked movement in a steering replay.",
+        "E53 E57"
+      ],
+      [
+        "Runtime engineering",
+        "Bound query work, reject stale results after tile changes and preserve identity during detail transitions. Publish query age, queue depth and crowd promotion counts in a load trace.",
+        "E55 E58"
+      ],
+      [
+        "Traversal engineering",
+        "For unusually complex moves, compare a bounded learned skill with an authored link. Define a timeout and deterministic exit in a traversal fallback test.",
+        "E59 E54"
+      ]
+    ],
+    "gate": "Close a door during path computation and send a crowd through a bottleneck. Confirm invalidated routes are rejected, reachable agents progress and blocked agents recover within the agreed window.",
+    "recover": "Compare the failing route with a single-agent reference search. Restore raw portals before retuning smoothing, avoidance or crowd detail transitions.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "encounter-ai",
+    "title": "Build explainable encounter and companion behavior",
+    "trigger": "Enemies switch goals erratically, crowd one attack slot or retain knowledge after losing contact.",
+    "steps": [
+      [
+        "Encounter design",
+        "Define senses, confidence decay and search termination. Record what the agent perceived separately from true world state in a belief timeline.",
+        "E60 T7"
+      ],
+      [
+        "AI engineering",
+        "Choose a state machine for mutually exclusive modes, a behavior tree for reactive priorities or utility scoring for competing options. Document transitions, interruptions and hysteresis in a decision table.",
+        "E61 E62 E63"
+      ],
+      [
+        "Planning engineering",
+        "Only when actions require sequences, compare goal search with authored task decomposition. Record prerequisites, invalidation and replanning reasons in a plan trace.",
+        "E64 E65"
+      ],
+      [
+        "Level AI",
+        "Reject unreachable tactical points, reserve a legal slot before approach and release it on cancellation or death. Expose claims on a tactical overlay.",
+        "E66 E67"
+      ],
+      [
+        "Combat and animation",
+        "Limit concurrent attacks and give companions clearance and authored roles with explicit handback. Deliver an encounter timing sheet.",
+        "E68 E69"
+      ],
+      [
+        "AI QA",
+        "Replay scripted interruptions first. Where exploratory agents add value, retain seeds and inputs and confirm suspect behavior in a playable build. Deliver a reproducible defect case.",
+        "E70 E15"
+      ]
+    ],
+    "gate": "Lose sight of the player, interrupt the active attacker and unload a reserved object. Verify no hidden position updates, leaked reservations or unplanned simultaneous strikes.",
+    "recover": "Return to the first incorrect perception, action score or claim. Replay with a fixed decision sequence to separate planning mistakes from navigation and animation failures.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "network-simulation",
+    "title": "Choose and test a network simulation model",
+    "trigger": "A multiplayer feature needs responsive local controls, coherent remote state or correction under impaired links.",
+    "steps": [
+      [
+        "Network architecture",
+        "Assign authority for movement, hits and durable outcomes. Separate tick cadence, send rate and match capacity in an authority and timing contract.",
+        "E71 E72"
+      ],
+      [
+        "Replication engineering",
+        "Separate durable properties from requests and transient events. Define delivery, freshness, dormancy and relevance per connection in a message matrix.",
+        "E73 E74 E75"
+      ],
+      [
+        "Snapshot path",
+        "For authoritative snapshots, select confirmed compression baselines and full-state recovery, then tune remote interpolation with explicit teleport discontinuities. Deliver a reconstruction trace.",
+        "E76 E77"
+      ],
+      [
+        "Local control path",
+        "Where appropriate, replay pending inputs after corrections, bound historical hit queries and isolate physics dependencies for selective resimulation. Hand off a correction timeline.",
+        "E78 E79 E82"
+      ],
+      [
+        "Input synchronization alternative",
+        "For sufficiently reproducible simulations, compare lockstep waiting with rollback and its state history cost. Include stable effect IDs in a divergence replay.",
+        "E80 E81 E14"
+      ],
+      [
+        "Multiplayer QA",
+        "Exercise latency, loss, reordering, duplication, asymmetric links and a short disconnect against the chosen model. Save role-specific logs in a network test bundle.",
+        "E83 T20"
+      ]
+    ],
+    "gate": "After an impairment clears, clients converge to authoritative gameplay state within the defined window, late joiners recover durable facts and replay emits each confirmed event once.",
+    "recover": "Locate the first incorrect tick or missing baseline. Restore a known full state, disable optional compression or smoothing in the test build and compare raw authoritative and predicted histories.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "party-to-match",
+    "title": "Carry a party through matchmaking and reconnect",
+    "trigger": "Players must join from an invite or menu, receive a compatible match and recover from a disconnect.",
+    "steps": [
+      [
+        "Platform integration",
+        "Bind the active user to a supported session and evaluate ownership, multiplayer, cross-network and communication eligibility separately. Publish an admission matrix.",
+        "E84 E85"
+      ],
+      [
+        "Social systems",
+        "Use the same admission checks for invites and menu joins. Record leader transfer, readiness, build compatibility and party membership in a lobby transition table.",
+        "E86"
+      ],
+      [
+        "Matchmaking",
+        "Track rating uncertainty, preserve hard restrictions and relax only bounded preferences. Evaluate wait, balance and region latency in a queue simulation report.",
+        "E87 E88"
+      ],
+      [
+        "Connectivity and voice",
+        "Verify the selected connection path in each region and reapply channel permissions, mutes and restrictions on entry. Deliver a per-role connection trace.",
+        "E90 E91"
+      ],
+      [
+        "Session services",
+        "Reserve a reconnect slot until its deadline, then permit a compatible backfill claim with one roster owner. Document the race in a roster revision log.",
+        "E89"
+      ]
+    ],
+    "gate": "Test invite, changed privileges, leader departure and simultaneous reconnect and backfill. Each slot has a single occupant, incompatible builds are declined and mute state survives re-entry.",
+    "recover": "Return to the last acknowledged roster revision, expire stale tickets and repeat through the shared admission flow. Keep unavailable communication channels closed.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "suspend-save-settlement",
+    "title": "Protect progress across interruptions and account changes",
+    "trigger": "An overlay, account switch, interrupted purchase or cloud conflict can separate local progress from confirmed state.",
+    "steps": [
+      [
+        "Input and platform",
+        "Bind prompts to remapped actions, clear latched inputs on focus loss and restore the active account and device on resume. Publish a focus transition matrix.",
+        "E94 E95 E96"
+      ],
+      [
+        "Save engineering",
+        "Capture a coherent versioned checkpoint, confirm asynchronous completion and migrate older IDs through explicit mappings. Deliver old and current save fixtures.",
+        "E97 E98"
+      ],
+      [
+        "Cloud integration",
+        "Keep device settings separate and preserve both divergent branches until the supported user-specific conflict flow completes. Record the chosen revision in a sync trace.",
+        "E99"
+      ],
+      [
+        "Economy services",
+        "When purchases are in scope, associate a confirmed order with an idempotent grant. Reconcile cancellations, reversals and retries in an order ledger.",
+        "E92 E93"
+      ],
+      [
+        "Progression integration",
+        "Reconcile pending stats and achievements with provider confirmation after reconnect. Hand off expected and observed unlocks in a progress audit.",
+        "E100"
+      ]
+    ],
+    "gate": "Interrupt a write and a test-store fulfillment, switch user and resume offline. No stale input fires, no other account receives progress and repeated confirmations grant once.",
+    "recover": "Preserve the previous valid checkpoint and conflicting revisions. Rebind the active user and reconcile provider state before retrying an unconfirmed operation with its original identity.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "service-readiness",
+    "title": "Qualify service capacity and recovery",
+    "trigger": "A multiplayer release or service revision must tolerate an arrival spike, a fault and mixed client versions.",
+    "steps": [
+      [
+        "Server operations",
+        "Model regional spare capacity from observed arrivals and startup time, allocate only ready servers and define draining behavior in a capacity worksheet.",
+        "E101 E102"
+      ],
+      [
+        "Observability",
+        "Define player-visible success and latency thresholds, trace allocation through settlement and exclude sensitive payloads. Deliver a test dashboard with escalation ownership.",
+        "E104 E105"
+      ],
+      [
+        "Reliability engineering",
+        "In an isolated test environment, run synthetic sessions through spikes and long churn. Exercise deadlines, bounded retries and load shedding, then publish a saturation trace.",
+        "E103 E106"
+      ],
+      [
+        "Data engineering",
+        "Rehearse isolated backup restoration and supported history replay. Compare outcomes against independent records in a recovery reconciliation report.",
+        "E108"
+      ],
+      [
+        "Release engineering",
+        "Specify control and canary cohorts, halt thresholds and schema compatibility. Rehearse rollback or forward repair in a staged release plan.",
+        "E107"
+      ],
+      [
+        "Incident coordination",
+        "Assign investigation and communication roles, simulate a failed join or delayed settlement and capture mitigation timing and follow-up ownership in an incident rehearsal log.",
+        "E109"
+      ]
+    ],
+    "gate": "The rehearsal meets defined recovery time and tolerated data loss, active matches drain according to policy and test settlements reconcile with no unexplained differences.",
+    "recover": "Stop the simulated expansion on threshold breach, isolate the failed dependency and exercise the compatible recovery path. Attach the failing trace to an owned regression test.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "editor-operation",
+    "title": "Ship a reversible editor operation",
+    "trigger": "An authoring tool must safely change multiple objects, manipulate scene geometry or visualize transient state.",
+    "steps": [
+      [
+        "Tools engineering",
+        "Separate editor registration from runtime data and identify durable graph fields, shared references and transient caches in a serialization schema.",
+        "T6 T4"
+      ],
+      [
+        "Technical art",
+        "Specify mixed-value behavior, units, local or world space and snapping. Record one accepted gesture and one canceled drag in an interaction fixture.",
+        "T1 T3"
+      ],
+      [
+        "Editor engineering",
+        "Record affected objects before mutation, group one gesture into one undo and preserve shared references. Hand off an undo and redo test case.",
+        "T2 T4"
+      ],
+      [
+        "Pipeline engineering",
+        "For long operations, preview the affected set, process bounded batches and define safe cancellation boundaries with explicit partial completion in a per-object result log.",
+        "T5"
+      ],
+      [
+        "Diagnostics",
+        "Expose short-lived state through a selected-object overlay and timestamped history. Verify tools unregister cleanly and provide a runtime dependency audit.",
+        "T7 T6"
+      ]
+    ],
+    "gate": "Edit a mixed selection, cancel a drag, undo and redo one committed gesture, reload the scene and build without editor modules. Only intended fields change and no registrations remain after unload.",
+    "recover": "Compare serialized state before and after the smallest failing gesture. Restore the last coherent transaction and separate preview writes from durable edits before retrying.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "dcc-to-runtime",
+    "title": "Make an asset reimport reproducible",
+    "trigger": "Artist exports and unattended imports disagree, overrides disappear or a dependent artifact stays stale.",
+    "steps": [
+      [
+        "Pipeline engineering",
+        "Move conversion logic out of tool panels. Pin the host, scene, settings and dependencies for both operator and headless execution in a job specification.",
+        "T8 T9"
+      ],
+      [
+        "Technical art",
+        "Define authored-layer and composed-scene checks with asset path, severity and corrective action. Hand off a validation report for the source scene.",
+        "T11"
+      ],
+      [
+        "Asset engineering",
+        "Assign stable mesh, clip and material identifiers independently of display names. Define source-owned, generated and artist-editable properties in an import contract.",
+        "T12 T13"
+      ],
+      [
+        "Importer engineering",
+        "Declare raw source, derived artifact and setting dependencies. Run the same import unattended and save only validated changes, yielding a dependency manifest and per-asset result log.",
+        "T10 T14"
+      ],
+      [
+        "Content QA",
+        "Reimport after a rename, material override and settings change. Compare identifiers and cooked dependencies with the prior build in a targeted artifact diff.",
+        "T12 T13 T14 E25"
+      ]
+    ],
+    "gate": "An unchanged second import produces equivalent artifacts. A changed input rebuilds its dependents, stable references survive a rename and authorized overrides remain intact.",
+    "recover": "Stop publication on conflict. Compare host versions, recorded settings and the first changed dependency, then regenerate the affected branch from retained source data.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "repeatable-build-test",
+    "title": "Prove a build and test change on clean and incremental runs",
+    "trigger": "A build succeeds only on one workstation, stale generated code appears or a headless test intermittently hangs.",
+    "steps": [
+      [
+        "Build engineering",
+        "Pin compiler, target, sysroot and test preset. Separate workstation paths and record a clean-build invocation.",
+        "T15"
+      ],
+      [
+        "Code generation",
+        "Declare one producer per output, generator dependencies, byproducts and discovered includes. Hand off a dependency graph for a single edited input.",
+        "T16"
+      ],
+      [
+        "Build performance",
+        "Compare cold and warm caches, then test translation-unit batching independently. Keep an unbatched reference build and publish a build-time comparison.",
+        "T17"
+      ],
+      [
+        "Runtime QA",
+        "Where supported, run separate memory and race instrumentation builds. Preserve symbols, test input and failing call stacks in a reproducible diagnostic bundle.",
+        "T18"
+      ],
+      [
+        "Test infrastructure",
+        "Wrap explicit suite selection, timeout and structured results. For multi-process scenarios, gate each role on readiness, collect logs even on failure and release resources. Deliver a run manifest.",
+        "T19 T20"
+      ]
+    ],
+    "gate": "A clean build and an incremental rebuild after changing a generator input pass the same targeted tests. A deliberately failed test produces a non-success result, role logs and no stray processes.",
+    "recover": "Reproduce without caching or batching and compare the first divergent output. Fix missing dependency edges or readiness conditions before re-enabling acceleration.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "gpu-resource-lifetime",
+    "title": "Validate graphics bindings, synchronization and reuse",
+    "trigger": "A graphics path renders incorrectly on one adapter, corrupts transient data or loses the device under load.",
+    "steps": [
+      [
+        "Renderer architecture",
+        "Select supported capabilities, a fallback shader path and matching CPU and shader offsets, strides and matrix orientation. Publish a per-adapter layout check.",
+        "T21 T22"
+      ],
+      [
+        "Graphics backend",
+        "For the chosen API, map binding ranges through supported root tables, Vulkan descriptors or Metal argument tables. Include required feature checks and residency in a binding map.",
+        "T23 T25 T29"
+      ],
+      [
+        "GPU memory engineering",
+        "Suballocate compatible aligned blocks and track in-flight upload slices and descriptor indices. Associate retirement with every consuming queue in a resource lifetime table.",
+        "T24 T26 T27"
+      ],
+      [
+        "Render graph engineering",
+        "Declare producer and consumer scopes, cross-queue transfers and attachment preservation requirements. Identify transient attachments safe to discard in a pass dependency graph.",
+        "T28 T31"
+      ],
+      [
+        "Graphics QA",
+        "Stress ring wraparound, delayed submission, fallback selection and scene teardown with validation enabled. Preserve resource labels, device identity and supported failure information in a capture bundle.",
+        "T30 T21 E18"
+      ]
+    ],
+    "gate": "A sentinel upload survives multiple in-flight frames and descriptor reuse. Both the supported primary path and fallback pass targeted validation with no stale reads, missing attachments or new device faults.",
+    "recover": "Reproduce on the simplest supported path, isolate one shared record and delay resource reuse until completion is proven. Reintroduce parallel queues and transient discards one at a time.",
+    "group": "Engineering, tools and performance"
+  },
+  {
+    "slug": "pitch-to-greenlight",
+    "title": "From player promise to funding decision",
+    "trigger": "A concept needs evidence that the game is appealing, affordable and repeatable before the next funding commitment.",
+    "steps": [
+      [
+        "Creative lead",
+        "Describe the audience, moment-to-moment decision, differentiator and most uncertain assumption in a one-page pitch.",
+        "P1 G1 G2"
+      ],
+      [
+        "Publishing and finance",
+        "Compare similar releases, distinguish known figures from estimates and model weak, central and strong outcomes in a monthly cash forecast.",
+        "P2 P3"
+      ],
+      [
+        "Design and engineering",
+        "Isolate the riskiest interaction, then add feedback, a goal, failure and retry. Record uncoached player responses against a versioned first playable.",
+        "P4 G3 G57"
+      ],
+      [
+        "Art, audio and production",
+        "Build a representative segment with the intended tools, including a demanding transition. Record authoring, review, correction and runtime costs in a slice report.",
+        "P5 W5 A1 E16"
+      ],
+      [
+        "Executive producer",
+        "Compare the evidence with the next commitment and identify reusable work, unresolved risks and the next stopping point in a dated decision record.",
+        "P10 P17 S12"
+      ]
+    ],
+    "gate": "A reviewer can play the loop, identify the production bottleneck and explain what the requested funding will prove. A full production decision includes evidence that another team can repeat the slice.",
+    "recover": "If the loop fails, revise one mechanic in the prototype. If production cost fails, simplify the content format and time a second example before scaling.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "scope-to-milestone",
+    "title": "Plan a milestone and control scope through review",
+    "trigger": "A funded slice, major change request or capacity shortfall needs a production plan tied to playable outcomes.",
+    "steps": [
+      [
+        "Discipline leads",
+        "Count unique and repeatable units separately. Add tool dependencies, review effort, leave and support load to a capacity and content forecast.",
+        "P6 P8"
+      ],
+      [
+        "Production and finance",
+        "Trace the longest dependency chain, map monthly commitments and alternatives, then assign warning thresholds and owners in a costed schedule with contingencies.",
+        "P7 P9 P10"
+      ],
+      [
+        "Feature leads",
+        "Assign decision rights, define a playable acceptance case for each package and agree the milestone's platform, placeholder and defect criteria in a review plan.",
+        "P12 P13 P17"
+      ],
+      [
+        "Team leads",
+        "Size the next batch from accepted output and current queues. Review the build against a named reference and publish time-coded action notes.",
+        "P14 P16"
+      ],
+      [
+        "Producer",
+        "Review aggregate workload and confidential feedback. Reconcile new requests against a ranked cut list and separate system, script, content and code freezes in a revised scope baseline.",
+        "P11 P18 S7 S8"
+      ],
+      [
+        "QA and production",
+        "Play transitions, retry paths and high-frequency moments. Compare outcomes with the forecast and assign verified improvements in a milestone review and retrospective.",
+        "P19 P20"
+      ]
+    ],
+    "gate": "A playable revision meets the agreed criteria or carries explicit accepted exceptions. The next interval has named owners, available capacity and a funded fallback.",
+    "recover": "When a dependency slips, re-estimate affected packages and propose a smaller playable version or a changed date. Reopen acceptance criteria if the promise changes.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "hire-to-contribution",
+    "title": "Hire, onboard and transfer ownership",
+    "trigger": "A production dependency needs a new contributor, a role change or backup coverage.",
+    "steps": [
+      [
+        "Hiring manager",
+        "Define the first deliverable, decision boundaries, collaboration needs and craft or leadership progression in a role brief.",
+        "S1 S4"
+      ],
+      [
+        "Interview panel",
+        "Assess stated contributions and equivalent work against consistent job-related prompts. Record independent observations and any evidence gaps in a scorecard.",
+        "S2 S3"
+      ],
+      [
+        "IT and lead",
+        "Assign an inventoried workstation, pilot-tested software image, appropriate licenses and project permissions in an onboarding checklist.",
+        "S14 S15 S19 S22"
+      ],
+      [
+        "Buddy and new contributor",
+        "Use task-specific setup notes to run a known-good build, then submit and review one low-risk change. Capture setup corrections in the contributor guide.",
+        "S5 S11 P33 P30"
+      ],
+      [
+        "Manager and craft lead",
+        "Agree a development goal in a private check-in. Pair on a single-owner process, reverse roles and leave a verified backup procedure.",
+        "S6 S10 S13"
+      ]
+    ],
+    "gate": "The contributor can reproduce the baseline, explain the review path and complete a change with normal permissions. A backup can run the critical procedure independently.",
+    "recover": "If setup fails, isolate image, entitlement, workspace or documentation drift. Correct the shared prerequisite and repeat from a clean workspace before counting capacity.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "tool-adoption-and-recovery",
+    "title": "Adopt a production service and prove recovery",
+    "trigger": "A team is considering a tool, service, dependency change or renewal that could interrupt a production workflow.",
+    "steps": [
+      [
+        "Sponsor and procurement",
+        "Document users, workload, data classes, total cost, peak seats, alternatives, renewal date and exit path in a reviewed purchase brief.",
+        "S19 S20"
+      ],
+      [
+        "IT and pipeline engineering",
+        "Identify dependent jobs, service owners, approved environment roles, unattended identities and rotation responsibilities in a dependency and access register.",
+        "S21 S22 S23"
+      ],
+      [
+        "Tools team",
+        "Pilot a representative contributor machine and build worker. Pin versions, run an import and cook, and record compatibility and reversal steps in a rollout plan.",
+        "S15 P32 T14"
+      ],
+      [
+        "Data steward",
+        "Separate authoritative assets, metadata and configuration from rebuildable caches. Set retention, acceptable loss and service restoration time in a recovery plan.",
+        "S26 S27 P34"
+      ],
+      [
+        "Recovery operator and receiving discipline",
+        "Restore an isolated copy in dependency order, relink an asset, rebuild and time the first usable result. Publish a tested recovery runbook with a steward and review date.",
+        "S28 S13"
+      ]
+    ],
+    "gate": "The pilot completes ordinary authoring and automation. A separate operator restores a usable asset and its dependencies within the agreed recovery objectives.",
+    "recover": "If the drill fails, retain the previous supported setup, identify the missing dependency or unrecoverable data and repeat the isolated restore before broad adoption.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "external-production",
+    "title": "Commission external work through final handback",
+    "trigger": "A content or engineering package may be assigned to an outside team with a named internal recipient.",
+    "steps": [
+      [
+        "Internal lead",
+        "Compare creative uncertainty, local review bandwidth and integration cost with external capacity. Choose a representative paid pilot and record the sourcing decision.",
+        "P21 P22"
+      ],
+      [
+        "Production and contracts team",
+        "Define scope, editable sources, checkpoints, review windows, revision limits, rights and acceptance authority in the reviewed statement of work.",
+        "P23 P26"
+      ],
+      [
+        "Technical art and partner lead",
+        "Share approved examples, constraints, importer preset, compatible build, overlap hours and a named escalation route in a scoped delivery kit.",
+        "P24 P15 S24"
+      ],
+      [
+        "Receiving team",
+        "Stage the pilot separately, verify dependencies and runtime costs, then compare the playable result with the approved reference. Return one annotated acceptance or revision report.",
+        "P25 P35 P16"
+      ],
+      [
+        "Production and IT",
+        "Transfer source ownership and pending reviews, reconcile credits and notices, recover loaned equipment and close obsolete access against a handback inventory.",
+        "P27 S25 S14"
+      ]
+    ],
+    "gate": "The receiving team can reimport, modify and cook the delivery without the partner's workspace. The agreed usage, acknowledgments and approval evidence travel with the source.",
+    "recover": "If a sample misses the brief, distinguish an ambiguous specification from a delivery defect. Revise the example or return the failed package and rerun the same intake checks before expanding volume.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "performance-capture",
+    "title": "Prepare a capture stage and approve performance reuse",
+    "trigger": "A shoot, pickup or proposed reuse of recorded performances needs a traceable route from performer briefing to approved assets.",
+    "steps": [
+      [
+        "Producer and performer liaison",
+        "Confirm roles, action, recording channels and reviewed usage for each performer. Track any proposed synthetic use separately in a take list and permissions register.",
+        "S32 P26 C29"
+      ],
+      [
+        "Stage supervisor",
+        "Map movement and props, test sightlines, remove false reflections and calibrate the active volume. Save the verified stage layout, ground plane and calibration record.",
+        "S29 S30 C30"
+      ],
+      [
+        "Capture engineering",
+        "Document rates, timecode and clock relationships. Check a shared event at the start and end of a test recording and publish an alignment report.",
+        "S31 C32"
+      ],
+      [
+        "Performance team",
+        "Verify take identity, props, contacts and reference footage before breakdown. Transfer scoped files with performer, take, revision and cleanup notes in a protected session manifest.",
+        "C33 C34 C35 S24"
+      ],
+      [
+        "Data steward and animation lead",
+        "For proposed model use, verify that the permitted purpose covers the source and processing. Record exclusions, transformations and derived clip IDs in a dataset record.",
+        "S33 S26 S35"
+      ],
+      [
+        "Technical animation",
+        "For a model-assisted path, compare held-out actions, contact drift, edit time and runtime cost against conventional work. Record human approval, limits and fallback in an evaluation card.",
+        "S34 S35 C62"
+      ]
+    ],
+    "gate": "An editor can identify the authorized source and align body, face, reference and sound for a selected take. Any model-assisted output has separately reviewed provenance and a usable fallback.",
+    "recover": "If clocks drift or stage geometry changes, recalibrate and repeat the shared-event check. Hold affected takes for review when usage is unclear and use approved conventional assets in the meantime.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "change-to-build",
+    "title": "Take a source change to a reproducible packaged build",
+    "trigger": "A code, level, asset or toolchain change needs integration into a known baseline.",
+    "steps": [
+      [
+        "Build lead",
+        "Select the integration or stabilization stream, identify the known-good revision, and isolate engine or SDK conversions in a versioned build manifest.",
+        "P31 P32 P33"
+      ],
+      [
+        "Contributor and reviewer",
+        "Coordinate world partitions and binary locks, include changed references and migrations, and submit one independently reviewable change with a preview and tests.",
+        "P28 P29 P30"
+      ],
+      [
+        "Pipeline team",
+        "Invalidate derived outputs by source and settings. Run the same asset checks locally and on workers, reporting the exact failing object in a preflight result.",
+        "P34 P35 P37"
+      ],
+      [
+        "Build engineering",
+        "Compile, cook and stage using pinned inputs. Audit dynamically loaded and optional assets against the dependency graph and publish target packages with matching symbols.",
+        "P36 P38 P39 P40"
+      ],
+      [
+        "QA",
+        "Launch the packaged build from a clean installation, enter gameplay, save, reload and quit. Return the build ID, target, first failure and logs in the acceptance report.",
+        "P48"
+      ]
+    ],
+    "gate": "The package runs independently of the editor and local caches. A given crash, executable, asset manifest and symbol set resolve to the same revision.",
+    "recover": "If clean and incremental builds differ, isolate one mismatched artifact and compare dependency selection, cache keys and tool versions. Stop promotion at the last accepted build and rerun the failing job after repair.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "risk-based-qa",
+    "title": "Turn release risks into evidence and reproducible defects",
+    "trigger": "A feature, platform port or candidate build needs coverage proportional to the consequences of failure.",
+    "steps": [
+      [
+        "QA lead and lab owner",
+        "Map player journeys to risks, select feasible hardware and setting pairs plus exceptional combinations, then reserve approved kits, test identities and service endpoints in a lab matrix.",
+        "P46 P47 S16 S17 S18"
+      ],
+      [
+        "Automation engineers",
+        "Run smoke, isolated rules, small-map interactions and packaged sessions. Check world data and scripted movement against expected checkpoints in a route report.",
+        "P48 P49 P51 P53"
+      ],
+      [
+        "Exploratory QA and design",
+        "Vary timing, sequence, resources and player intent. For repeated exploration, compare optional learning agents with scripted paths and save player-reproducible findings in test charters.",
+        "P50 P54"
+      ],
+      [
+        "Rendering QA and platform specialists",
+        "Compare controlled camera captures, long-session resource drift and save migration across supported versions and devices in a regression report.",
+        "P52 P55 P56"
+      ],
+      [
+        "Triage lead",
+        "Group crashes with matching symbols, separate impact from priority and retain first-attempt evidence. Assign intermittent failures an owner and review date in a defect ledger.",
+        "P57 P58 P59"
+      ],
+      [
+        "Lab owner",
+        "Verify the fix on the original configuration and an adjacent case, then reset equipment and reconcile restricted kit custody in the lab handover.",
+        "S16 S17 P46"
+      ]
+    ],
+    "gate": "Every release-critical journey has a result, evidence or named exception. A second tester can reproduce the highest-impact defect from the retained trace and identify the verified fix.",
+    "recover": "When a retry passes, keep the first failure. Repeat on a known-good worker and compare the build, fixture, service and device state before classifying a flaky test.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "localization-turnover",
+    "title": "Deliver localized text, speech, images and regional variants",
+    "trigger": "A script, interface, recording batch or regional release has an identifiable source revision and target locales.",
+    "steps": [
+      [
+        "Localization producer and regional reviewers",
+        "Map languages, territories, platform assets, speech and fallback policy. Review sensitive references early and record regional variants in a coverage matrix.",
+        "P60 P68"
+      ],
+      [
+        "UI and localization engineering",
+        "Gather stable keys, complete message patterns, named arguments and locale-sensitive values. Exercise expansion, bidirectional layout, fallback fonts and grapheme editing in a pseudo build.",
+        "P61 P62 P63 P64 X13"
+      ],
+      [
+        "Narrative and language leads",
+        "Provide character context, branches, pronunciation, terminology, screenshots and timing constraints in a versioned localization kit.",
+        "P65 A9"
+      ],
+      [
+        "Translation and audio teams",
+        "Translate and proof against the frozen key set. Reconcile takes, subtitles and localized graphics by ID, diff late source edits and publish an import and missing-asset report.",
+        "P66 P67 A14 G54"
+      ],
+      [
+        "Native-language QA",
+        "Play dense UI, interrupted dialogue and critical paths with debug IDs visible. Return annotated screenshots, affected locales and verified fixes in the linguistic sign-off.",
+        "P69"
+      ]
+    ],
+    "gate": "The target package has no unexplained missing keys or assets. Critical tasks remain usable with long strings, local number formats, real scripts, speech timing and the documented fallback.",
+    "recover": "If a late edit changes meaning, argument shape or duration, reopen only its linked translation, recording, layout and capture dependencies. Reimport against the new revision and retest affected routes.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "ratings-and-certification",
+    "title": "Prepare ratings, platform submission and resubmission",
+    "trigger": "A candidate targets specific territories, platforms and distribution formats with applicable submission requirements available for review.",
+    "steps": [
+      [
+        "Publishing and content owners",
+        "Inventory strongest and optional content, purchases, online interaction and generated material. Reconcile the candidate and promotional claims in a ratings and disclosure evidence set.",
+        "P70 P71"
+      ],
+      [
+        "Platform lead",
+        "Map applicable current requirements and versions to owners, affected features, exceptions and repeatable tests in a traceability matrix.",
+        "P72 X3"
+      ],
+      [
+        "Platform QA",
+        "Test account changes, controller loss, suspend, interrupted purchases, delayed ownership and optional content access with controlled identities. Preserve exact build and device evidence in a compliance report.",
+        "P73 P74"
+      ],
+      [
+        "Release manager",
+        "Assemble the identified package, metadata, access instructions, supported languages and relevant test saves. For physical distribution, verify install order and separate the manufacturing master from patches in a submission manifest.",
+        "P75 P77"
+      ],
+      [
+        "Certification coordinator",
+        "For each finding, reproduce on the reported revision, link the applicable requirement and verify the smallest correction plus adjacent cases in a resubmission record.",
+        "P76"
+      ]
+    ],
+    "gate": "The candidate, rating evidence and disclosures describe the same content. Every applicable requirement has evidence or a documented disposition, and required external approvals are tracked separately.",
+    "recover": "If requirements or content change, diff the affected rows, rebuild only as needed and repeat dependent tests. Keep the candidate pending until the relevant decision is recorded.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "store-and-campaign",
+    "title": "Prepare the storefront, demo and launch campaign",
+    "trigger": "A planned release needs consistent claims, asset approvals, access boundaries and a dated publishing calendar.",
+    "steps": [
+      [
+        "Publishing lead",
+        "Map edition IDs, included downloads, hardware, language support, regional prices and offer dates to the intended packages in an approval matrix.",
+        "P78 P79 P42"
+      ],
+      [
+        "Marketing and capture teams",
+        "Capture representative gameplay and key art with build IDs. Check usage rights, spoilers, localization and captions, then deliver editable masters and placement-specific exports.",
+        "P80 P81 P26"
+      ],
+      [
+        "Release producer",
+        "Work back from the target date through store review, build review and platform dependencies. Define a public demo or controlled test, access scope and save policy in a release calendar.",
+        "P82 P83"
+      ],
+      [
+        "Communications and analytics",
+        "Prepare approved reviewer access, known limitations, contacts, timing and tagged store destinations. Record recipients and measurement windows in a campaign plan.",
+        "P84 P85"
+      ],
+      [
+        "Community and support",
+        "Reconcile localized announcements, patch contents and support links with actual package availability in a publication-ready message set.",
+        "P86"
+      ]
+    ],
+    "gate": "A reviewer can map each claim to the edition and region a buyer receives. Demo access, store status, release timing and communications have distinct recorded owners and approvals.",
+    "recover": "If a package or date changes, hold stale communications and regenerate affected captures, language variants and reviewer notes from the revised matrix.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "release-and-patch",
+    "title": "Rehearse release, patch installation and recovery",
+    "trigger": "An identified candidate needs a first release or an update from one or more shipped baselines.",
+    "steps": [
+      [
+        "Build engineering",
+        "Map startup content, later areas, optional packs and language dependencies to install chunks and ownership packages. Record supported combinations in the installation manifest.",
+        "P40 P41 P42"
+      ],
+      [
+        "Distribution team",
+        "Compare candidate deltas with archived shipped baselines and trace unexpected size growth to changed ordering, compression or content in a patch report.",
+        "P43"
+      ],
+      [
+        "Release QA",
+        "Test clean install, skipped versions, interruption, low storage, partial content and previous saves. Check compatible service versions and record failures in an upgrade matrix.",
+        "P44 P56 E107"
+      ],
+      [
+        "Release lead",
+        "Rehearse regional availability, branch promotion, monitoring, stop authority, support and communication timing. Pin the accepted artifact and recovery options in the go-live decision record.",
+        "P38 P45 P87"
+      ],
+      [
+        "Operations",
+        "Where staged delivery is supported, compare a representative cohort with a control using predefined exposure and health thresholds. Record the expansion, hold or recovery recommendation in the rollout log.",
+        "P88 E104"
+      ]
+    ],
+    "gate": "The exact candidate passes supported install and migration paths. Recovery accounts for changed saves and services, with a named decision owner and explicit release authorization before any public action.",
+    "recover": "If a threshold fails, pause expansion, preserve diagnostics and check data compatibility before reverting. When old code cannot read new data, prefer a supported feature disablement or forward repair.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "support-and-moderation",
+    "title": "Route player issues, account requests and community reports",
+    "trigger": "A player report arrives through support, platform feedback or community channels.",
+    "steps": [
+      [
+        "Support intake",
+        "Identify platform, revision, affected journey and severity with minimal approved data. Route suspected service-wide impact immediately and open a scoped case record.",
+        "P93 P96"
+      ],
+      [
+        "Support specialist",
+        "For account or transaction issues, use the approved verification route and reconcile ownership or progress against authoritative records. Record proposed changes and escalation in the case history.",
+        "P93 E92 E93"
+      ],
+      [
+        "Privacy steward",
+        "For verified data requests, map covered systems, vendors, retention and exceptions through the approved process and maintain a restricted completion record.",
+        "P94 S26"
+      ],
+      [
+        "Community team",
+        "Separate conduct reports from gameplay criticism, use the appropriate moderation route and send reproducible product issues to QA in a de-identified trend summary.",
+        "P95 P57"
+      ],
+      [
+        "Case owner",
+        "Verify the affected outcome, record unresolved dependencies and prepare a player-facing response with an escalation or follow-up date in the case disposition.",
+        "P93 P95"
+      ]
+    ],
+    "gate": "Each case has a traceable owner and outcome, with restricted information confined to its approved workflow. Any adjustment can be reconciled against the corresponding account history.",
+    "recover": "If identity, evidence or authority is insufficient, leave the account unchanged and escalate through the designated route. Reopen a closed case if the player-visible outcome did not recover.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "season-and-experiment",
+    "title": "Run a live event or balance experiment",
+    "trigger": "A scheduled activity or proposed balance change has an eligible audience, measurable outcome and supported client versions.",
+    "steps": [
+      [
+        "Live design and engineering",
+        "Define start and end instants, eligibility, supported versions, reward identities, retry semantics and compensation rules in a versioned event specification.",
+        "P92 P98 E92"
+      ],
+      [
+        "Analytics",
+        "Specify event triggers, schema, permitted identifiers, duplicate handling, retention and membership changes. Reconcile a known session against a telemetry and cohort contract.",
+        "P89 P90"
+      ],
+      [
+        "Research lead",
+        "For a controlled comparison, define the hypothesis, assignment unit, minimum meaningful effect, duration and harm limits. Separate assignment from actual exposure in an experiment plan.",
+        "P91 G59"
+      ],
+      [
+        "QA and operations",
+        "Exercise clock boundaries, missed sessions, reconnects, old clients, retries and reward replays. Compare observed grants with expected eligibility in a reconciliation report.",
+        "P92 P88 E92"
+      ],
+      [
+        "Live producer",
+        "Review health, cohort comparability and player reports. Record observations, uncertainty, compensation needs and the keep, revise or retire decision in an event review.",
+        "P90 P95 P98"
+      ]
+    ],
+    "gate": "A retry cannot grant the same reward twice. The team can explain who saw the change, how outcomes were counted and whether any harm limit was crossed.",
+    "recover": "If assignment, exposure or reward evidence diverges, hold expansion and reconcile the ledger before redelivery. Treat contaminated comparisons as inconclusive and revise the experiment.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "incident-to-hotfix",
+    "title": "Contain a live incident and verify the repair",
+    "trigger": "A service alert, rollout guardrail or player report indicates a material loss of access, progress or playability.",
+    "steps": [
+      [
+        "On-call lead",
+        "Identify primary and backup responders, affected journeys, impact, timing and escalation authority in a shared incident log.",
+        "S9 P96"
+      ],
+      [
+        "Technical responders",
+        "Compare changes, affected cohorts, service signals and build-matched crashes. Classify the likely failure domain and propose the least disruptive mitigation in a technical brief.",
+        "P58 E104 E105 P98"
+      ],
+      [
+        "Incident commander",
+        "Evaluate backward compatibility and choose a reversible configuration, service repair or client patch. Record the authorized action, stop criteria and recovery owner in a decision log.",
+        "P45 E107 P96"
+      ],
+      [
+        "QA and communications",
+        "Verify recovery using the original player route and health data. Prepare scoped status text, known limitations and the next update time in a response packet.",
+        "P88 P86 P96"
+      ],
+      [
+        "Service owner",
+        "Reconstruct the timeline, detection gaps and repeated interruptions. Assign dated preventive tests, coverage recovery and runbook changes in a corrective action register.",
+        "P97 S9 S13"
+      ]
+    ],
+    "gate": "A representative affected player can repeat the failed journey, monitored indicators remain within the agreed recovery range and any remaining data repair has a named owner.",
+    "recover": "If symptoms return or data integrity remains uncertain, reopen incident command, stop further expansion and retain the original evidence while the next mitigation is evaluated.",
+    "group": "Studio, production and publishing"
+  },
+  {
+    "slug": "sunset-and-preserve",
+    "title": "Retire services and preserve a recoverable release",
+    "trigger": "A service, storefront listing, platform or project is approaching end of support.",
+    "steps": [
+      [
+        "Publishing and service owners",
+        "Separate dates for sales, purchases, downloads, online play and support. Identify shared backend dependencies, required notices and affected player groups in a retirement calendar.",
+        "P99 S21"
+      ],
+      [
+        "Game engineering and support",
+        "Assess supported offline paths, exports, entitlements, existing saves and reinstall behavior. Rehearse unavailable services in isolation and record surviving functionality in a player-impact matrix.",
+        "P99 P56 P74"
+      ],
+      [
+        "Archivist and rights steward",
+        "Index permitted source, binaries, patches, sample saves, symbols, tool versions, hardware assumptions and usage restrictions. Separate sensitive material and record retention decisions in an archive manifest.",
+        "P100 P26 S26 P38"
+      ],
+      [
+        "Recovery operator",
+        "Recreate a representative installation from the preserved package and dependencies in an isolated environment. Verify startup, save loading and available gameplay in a restore report.",
+        "S27 S28 P100"
+      ],
+      [
+        "Studio operations",
+        "Reconcile service ownership, scheduled jobs, equipment, seats and access against the approved retirement plan. Record residual obligations and an archive contact in the closure register.",
+        "S17 S19 S22 S23 P99"
+      ]
+    ],
+    "gate": "An independent operator can reproduce the documented surviving experience or identify the exact unavailable dependencies. Notices match the verified state and each remaining obligation has an owner.",
+    "recover": "If a dependency still serves active users or the archive cannot be restored, defer that retirement step, preserve the required supported dependency and repeat the affected test.",
+    "group": "Studio, production and publishing"
+  }
+]
